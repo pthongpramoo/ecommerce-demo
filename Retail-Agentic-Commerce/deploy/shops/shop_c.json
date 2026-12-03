@@ -1,0 +1,600 @@
+{
+  "shop_id": "shop_c",
+  "name": "Shop C",
+  "tagline": "Mock demo budget marketplace · lowest prices, slower delivery",
+  "currency": "thb",
+  "tax_rate": 0.0,
+  "promotions_enabled": false,
+  "shop_url": "https://shop-c.demo.example",
+  "shipping": {
+    "id": "shipping_standard",
+    "title": "Standard Delivery",
+    "carrier": "Mock Post TH",
+    "fee_minor": 0
+  },
+  "products": [
+    {
+      "id": "c_bassline_anc",
+      "sku": "C-BASSLINE-ANC",
+      "name": "Bassline ANC Wireless Noise-Cancelling Headphones",
+      "brand": "Bassline",
+      "product_type": "over-ear headphones",
+      "keywords": [
+        "headphone",
+        "headset",
+        "over-ear",
+        "audio"
+      ],
+      "price_minor": 399000,
+      "description": "Bassline ANC Wireless Noise-Cancelling Headphones. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth 5.2",
+        "active noise cancelling",
+        "40-hour battery"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "Bassline Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 8
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_bassline_anc.svg"
+    },
+    {
+      "id": "c_bassline_anc_import",
+      "sku": "C-BASSLINE-ANC-IMPORT",
+      "name": "Bassline ANC Max Headphones (Import)",
+      "brand": "Bassline",
+      "product_type": "over-ear headphones",
+      "keywords": [
+        "headphone",
+        "headset",
+        "over-ear",
+        "audio"
+      ],
+      "price_minor": 299000,
+      "description": "Bassline ANC Max Headphones (Import). Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth 5.0",
+        "active noise cancelling",
+        "30-hour battery"
+      ],
+      "warranty": {
+        "local": false,
+        "months": 6,
+        "provider": "Overseas seller",
+        "terms": "6-month international warranty, no Thai service centre"
+      },
+      "delivery": {
+        "lead_days": 3
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_bassline_anc_import.svg"
+    },
+    {
+      "id": "c_bassline_buds",
+      "sku": "C-BASSLINE-BUDS",
+      "name": "Bassline Buds Wireless Earbuds",
+      "brand": "Bassline",
+      "product_type": "true wireless earbuds",
+      "keywords": [
+        "earbud",
+        "earphone",
+        "in-ear",
+        "buds",
+        "audio"
+      ],
+      "price_minor": 69000,
+      "description": "Bassline Buds Wireless Earbuds. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth 5.3",
+        "ipx4 water resistant",
+        "6-hour battery"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "Bassline Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 8
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_bassline_buds.svg"
+    },
+    {
+      "id": "c_bassline_buds_anc",
+      "sku": "C-BASSLINE-BUDS-ANC",
+      "name": "Bassline Buds ANC Noise-Cancelling Earbuds",
+      "brand": "Bassline",
+      "product_type": "true wireless earbuds",
+      "keywords": [
+        "earbud",
+        "earphone",
+        "in-ear",
+        "buds",
+        "audio"
+      ],
+      "price_minor": 129000,
+      "description": "Bassline Buds ANC Noise-Cancelling Earbuds. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth 5.3",
+        "active noise cancelling",
+        "ipx4 water resistant"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "Bassline Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 3
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_bassline_buds_anc.svg"
+    },
+    {
+      "id": "c_boombox_xl",
+      "sku": "C-BOOMBOX-XL",
+      "name": "Bassline Boombox XL Speaker",
+      "brand": "Bassline",
+      "product_type": "portable speaker",
+      "keywords": [
+        "speaker",
+        "bluetooth speaker",
+        "audio"
+      ],
+      "price_minor": 149000,
+      "description": "Bassline Boombox XL Speaker. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth 5.0",
+        "ipx5",
+        "16-hour battery",
+        "party lights"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "Bassline Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 8
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_boombox_xl.svg"
+    },
+    {
+      "id": "c_tickr_s2",
+      "sku": "C-TICKR-S2",
+      "name": "Tickr S2 Smartwatch",
+      "brand": "Tickr",
+      "product_type": "smartwatch",
+      "keywords": [
+        "smart watch",
+        "watch",
+        "wearable"
+      ],
+      "price_minor": 199000,
+      "description": "Tickr S2 Smartwatch. Mock demo product.",
+      "features": [
+        "heart rate",
+        "spo2",
+        "ip68",
+        "10-day battery",
+        "sleep tracking"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "Tickr Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 3
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_tickr_s2.svg"
+    },
+    {
+      "id": "c_tickr_gps_import",
+      "sku": "C-TICKR-GPS-IMPORT",
+      "name": "Tickr GPS Run Smartwatch (Import)",
+      "brand": "Tickr",
+      "product_type": "smartwatch",
+      "keywords": [
+        "smart watch",
+        "watch",
+        "wearable"
+      ],
+      "price_minor": 279000,
+      "description": "Tickr GPS Run Smartwatch (Import). Mock demo product.",
+      "features": [
+        "gps",
+        "heart rate",
+        "5atm water resistant",
+        "running",
+        "14-day battery"
+      ],
+      "warranty": {
+        "local": false,
+        "months": 12,
+        "provider": "Overseas seller",
+        "terms": "12-month international warranty, no Thai service centre"
+      },
+      "delivery": {
+        "lead_days": 8
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_tickr_gps_import.svg"
+    },
+    {
+      "id": "c_tickr_band",
+      "sku": "C-TICKR-BAND",
+      "name": "Tickr Band 2 Fitness Tracker",
+      "brand": "Tickr",
+      "product_type": "fitness band",
+      "keywords": [
+        "fitness tracker",
+        "activity tracker",
+        "band",
+        "wearable"
+      ],
+      "price_minor": 59000,
+      "description": "Tickr Band 2 Fitness Tracker. Mock demo product.",
+      "features": [
+        "heart rate",
+        "sleep tracking",
+        "ip68",
+        "20-day battery",
+        "step counter"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "Tickr Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 3
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_tickr_band.svg"
+    },
+    {
+      "id": "c_juicepak_20k",
+      "sku": "C-JUICEPAK-20K",
+      "name": "JuicePak 20,000 mAh Power Bank 22.5W",
+      "brand": "JuicePak",
+      "product_type": "power bank",
+      "keywords": [
+        "portable charger",
+        "battery pack",
+        "powerbank"
+      ],
+      "price_minor": 59000,
+      "description": "JuicePak 20,000 mAh Power Bank 22.5W. Mock demo product.",
+      "features": [
+        "20000mah",
+        "22.5w fast charging",
+        "usb-c",
+        "2 usb-a ports"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "JuicePak Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 3
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_juicepak_20k.svg"
+    },
+    {
+      "id": "c_juicepak_30k",
+      "sku": "C-JUICEPAK-30K",
+      "name": "JuicePak 30,000 mAh Power Bank 65W",
+      "brand": "JuicePak",
+      "product_type": "power bank",
+      "keywords": [
+        "portable charger",
+        "battery pack",
+        "powerbank"
+      ],
+      "price_minor": 99000,
+      "description": "JuicePak 30,000 mAh Power Bank 65W. Mock demo product.",
+      "features": [
+        "30000mah",
+        "65w usb-c pd",
+        "laptop charging",
+        "fast charging"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "JuicePak Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 8
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_juicepak_30k.svg"
+    },
+    {
+      "id": "c_juicepak_gan45",
+      "sku": "C-JUICEPAK-GAN45",
+      "name": "JuicePak GaN 45W USB-C Charger",
+      "brand": "JuicePak",
+      "product_type": "wall charger",
+      "keywords": [
+        "charger",
+        "usb-c charger",
+        "adapter",
+        "gan"
+      ],
+      "price_minor": 49000,
+      "description": "JuicePak GaN 45W USB-C Charger. Mock demo product.",
+      "features": [
+        "45w",
+        "gan",
+        "usb-c pd",
+        "2 ports"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "JuicePak Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 3
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_juicepak_gan45.svg"
+    },
+    {
+      "id": "c_clicky_combo",
+      "sku": "C-CLICKY-COMBO",
+      "name": "Clicky Wireless Keyboard and Mouse Combo",
+      "brand": "Clicky",
+      "product_type": "wireless keyboard",
+      "keywords": [
+        "keyboard"
+      ],
+      "price_minor": 69000,
+      "description": "Clicky Wireless Keyboard and Mouse Combo. Mock demo product.",
+      "features": [
+        "wireless",
+        "2.4ghz receiver",
+        "thai english keycaps",
+        "mouse included"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "Clicky Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 8
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_clicky_combo.svg"
+    },
+    {
+      "id": "c_clicky_mouse",
+      "sku": "C-CLICKY-MOUSE",
+      "name": "Clicky Wireless Mouse",
+      "brand": "Clicky",
+      "product_type": "wireless mouse",
+      "keywords": [
+        "mouse"
+      ],
+      "price_minor": 25900,
+      "description": "Clicky Wireless Mouse. Mock demo product.",
+      "features": [
+        "wireless",
+        "2.4ghz receiver",
+        "silent clicks"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "Clicky Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 3
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_clicky_mouse.svg"
+    },
+    {
+      "id": "c_padlite_10",
+      "sku": "C-PADLITE-10",
+      "name": "PadLite 10 Tablet 64GB Wi-Fi",
+      "brand": "PadLite",
+      "product_type": "tablet",
+      "keywords": [
+        "tablet",
+        "ipad-style",
+        "pad"
+      ],
+      "price_minor": 429000,
+      "description": "PadLite 10 Tablet 64GB Wi-Fi. Mock demo product.",
+      "features": [
+        "10-inch display",
+        "64gb",
+        "wi-fi",
+        "for students",
+        "6000mah battery"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "PadLite Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 8
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_padlite_10.svg"
+    },
+    {
+      "id": "c_sweepy_v2",
+      "sku": "C-SWEEPY-V2",
+      "name": "Sweepy V2 Robot Vacuum",
+      "brand": "Sweepy",
+      "product_type": "robot vacuum",
+      "keywords": [
+        "vacuum",
+        "vacuum cleaner",
+        "robot cleaner"
+      ],
+      "price_minor": 399000,
+      "description": "Sweepy V2 Robot Vacuum. Mock demo product.",
+      "features": [
+        "gyro navigation",
+        "2000pa suction",
+        "app control"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "Sweepy Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 8
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_sweepy_v2.svg"
+    },
+    {
+      "id": "c_crispy_4l",
+      "sku": "C-CRISPY-4L",
+      "name": "Crispy 4L Air Fryer",
+      "brand": "Crispy",
+      "product_type": "air fryer",
+      "keywords": [
+        "fryer",
+        "oil-free fryer",
+        "kitchen"
+      ],
+      "price_minor": 99000,
+      "description": "Crispy 4L Air Fryer. Mock demo product.",
+      "features": [
+        "4 litre",
+        "manual dial",
+        "non-stick basket"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "Crispy Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 3
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_crispy_4l.svg"
+    },
+    {
+      "id": "c_freshbreeze_mini",
+      "sku": "C-FRESHBREEZE-MINI",
+      "name": "FreshBreeze Mini Air Purifier (20 m²)",
+      "brand": "FreshBreeze",
+      "product_type": "air purifier",
+      "keywords": [
+        "purifier",
+        "air cleaner",
+        "pm2.5",
+        "dust"
+      ],
+      "price_minor": 189000,
+      "description": "FreshBreeze Mini Air Purifier (20 m²). Mock demo product.",
+      "features": [
+        "hepa filter",
+        "20 m2 room",
+        "pm2.5",
+        "quiet night mode"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "FreshBreeze Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 8
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_freshbreeze_mini.svg"
+    },
+    {
+      "id": "c_brewy_drip",
+      "sku": "C-BREWY-DRIP",
+      "name": "Brewy Drip Coffee Maker 1.2L",
+      "brand": "Brewy",
+      "product_type": "coffee machine",
+      "keywords": [
+        "coffee maker",
+        "espresso machine",
+        "coffee",
+        "kitchen"
+      ],
+      "price_minor": 89000,
+      "description": "Brewy Drip Coffee Maker 1.2L. Mock demo product.",
+      "features": [
+        "drip coffee",
+        "1.2 litre",
+        "keep warm plate"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 6,
+        "provider": "Brewy Thailand",
+        "terms": "6-month local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 8
+      },
+      "stock_count": 0,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/c_brewy_drip.svg"
+    }
+  ]
+}

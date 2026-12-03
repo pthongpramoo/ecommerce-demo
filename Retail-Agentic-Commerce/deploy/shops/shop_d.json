@@ -1,0 +1,559 @@
+{
+  "shop_id": "shop_d",
+  "name": "Shop D",
+  "tagline": "Mock demo premium store · next-day delivery, extended warranties",
+  "currency": "thb",
+  "tax_rate": 0.0,
+  "promotions_enabled": false,
+  "shop_url": "https://shop-d.demo.example",
+  "shipping": {
+    "id": "shipping_standard",
+    "title": "Standard Delivery",
+    "carrier": "Mock Premium Courier TH",
+    "fee_minor": 0
+  },
+  "products": [
+    {
+      "id": "d_lumen_h1",
+      "sku": "D-LUMEN-H1",
+      "name": "Lumen H1 Wireless Noise-Cancelling Headphones",
+      "brand": "Lumen",
+      "product_type": "over-ear headphones",
+      "keywords": [
+        "headphone",
+        "headset",
+        "over-ear",
+        "audio"
+      ],
+      "price_minor": 1390000,
+      "description": "Lumen H1 Wireless Noise-Cancelling Headphones. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth 5.4",
+        "adaptive noise cancelling",
+        "lossless audio",
+        "50-hour battery"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 36,
+        "provider": "Lumen Thailand (official store)",
+        "terms": "3-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_lumen_h1.svg"
+    },
+    {
+      "id": "d_lumen_h1_studio",
+      "sku": "D-LUMEN-H1-STUDIO",
+      "name": "Lumen H1 Studio Edition Headphones",
+      "brand": "Lumen",
+      "product_type": "over-ear headphones",
+      "keywords": [
+        "headphone",
+        "headset",
+        "over-ear",
+        "audio"
+      ],
+      "price_minor": 1090000,
+      "description": "Lumen H1 Studio Edition Headphones. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth 5.4",
+        "active noise cancelling",
+        "leather headband",
+        "45-hour battery"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 36,
+        "provider": "Lumen Thailand (official store)",
+        "terms": "3-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_lumen_h1_studio.svg"
+    },
+    {
+      "id": "d_lumen_buds_pro",
+      "sku": "D-LUMEN-BUDS-PRO",
+      "name": "Lumen Buds Pro Noise-Cancelling Earbuds",
+      "brand": "Lumen",
+      "product_type": "true wireless earbuds",
+      "keywords": [
+        "earbud",
+        "earphone",
+        "in-ear",
+        "buds",
+        "audio"
+      ],
+      "price_minor": 890000,
+      "description": "Lumen Buds Pro Noise-Cancelling Earbuds. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth 5.4",
+        "adaptive noise cancelling",
+        "ipx5",
+        "lossless audio",
+        "multipoint"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 36,
+        "provider": "Lumen Thailand (official store)",
+        "terms": "3-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_lumen_buds_pro.svg"
+    },
+    {
+      "id": "d_lumen_home_speaker",
+      "sku": "D-LUMEN-HOME-SPEAKER",
+      "name": "Lumen Home 300 Wi-Fi Speaker",
+      "brand": "Lumen",
+      "product_type": "portable speaker",
+      "keywords": [
+        "speaker",
+        "bluetooth speaker",
+        "audio"
+      ],
+      "price_minor": 1290000,
+      "description": "Lumen Home 300 Wi-Fi Speaker. Mock demo product.",
+      "features": [
+        "wi-fi",
+        "bluetooth 5.3",
+        "multiroom",
+        "voice assistant",
+        "battery powered"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 36,
+        "provider": "Lumen Thailand (official store)",
+        "terms": "3-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_lumen_home_speaker.svg"
+    },
+    {
+      "id": "d_apex_watch_ultra",
+      "sku": "D-APEX-WATCH-ULTRA",
+      "name": "Apex Watch Ultra Smartwatch",
+      "brand": "Apex",
+      "product_type": "smartwatch",
+      "keywords": [
+        "smart watch",
+        "watch",
+        "wearable"
+      ],
+      "price_minor": 1890000,
+      "description": "Apex Watch Ultra Smartwatch. Mock demo product.",
+      "features": [
+        "gps",
+        "dual-band gps",
+        "lte",
+        "ecg",
+        "10atm water resistant",
+        "titanium case",
+        "diving",
+        "running"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 36,
+        "provider": "Apex Thailand (official store)",
+        "terms": "3-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_apex_watch_ultra.svg"
+    },
+    {
+      "id": "d_apex_watch_2",
+      "sku": "D-APEX-WATCH-2",
+      "name": "Apex Watch 2 Smartwatch",
+      "brand": "Apex",
+      "product_type": "smartwatch",
+      "keywords": [
+        "smart watch",
+        "watch",
+        "wearable"
+      ],
+      "price_minor": 990000,
+      "description": "Apex Watch 2 Smartwatch. Mock demo product.",
+      "features": [
+        "gps",
+        "heart rate",
+        "ecg",
+        "spo2",
+        "5atm water resistant",
+        "running",
+        "sleep tracking"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 36,
+        "provider": "Apex Thailand (official store)",
+        "terms": "3-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_apex_watch_2.svg"
+    },
+    {
+      "id": "d_apex_ring",
+      "sku": "D-APEX-RING",
+      "name": "Apex Smart Ring",
+      "brand": "Apex",
+      "product_type": "fitness band",
+      "keywords": [
+        "fitness tracker",
+        "activity tracker",
+        "band",
+        "wearable"
+      ],
+      "price_minor": 790000,
+      "description": "Apex Smart Ring. Mock demo product.",
+      "features": [
+        "heart rate",
+        "sleep tracking",
+        "spo2",
+        "titanium",
+        "7-day battery"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "Apex Thailand (official store)",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_apex_ring.svg"
+    },
+    {
+      "id": "d_forge_27k",
+      "sku": "D-FORGE-27K",
+      "name": "Forge 27,650 mAh Power Bank 140W",
+      "brand": "Forge",
+      "product_type": "power bank",
+      "keywords": [
+        "portable charger",
+        "battery pack",
+        "powerbank"
+      ],
+      "price_minor": 429000,
+      "description": "Forge 27,650 mAh Power Bank 140W. Mock demo product.",
+      "features": [
+        "27650mah",
+        "140w usb-c pd",
+        "laptop charging",
+        "smart display",
+        "airline safe"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "Forge Thailand",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_forge_27k.svg"
+    },
+    {
+      "id": "d_forge_gan140",
+      "sku": "D-FORGE-GAN140",
+      "name": "Forge GaN 140W Desktop Charger",
+      "brand": "Forge",
+      "product_type": "wall charger",
+      "keywords": [
+        "charger",
+        "usb-c charger",
+        "adapter",
+        "gan"
+      ],
+      "price_minor": 329000,
+      "description": "Forge GaN 140W Desktop Charger. Mock demo product.",
+      "features": [
+        "140w",
+        "gan",
+        "usb-c pd",
+        "4 ports",
+        "laptop charging"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "Forge Thailand",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_forge_gan140.svg"
+    },
+    {
+      "id": "d_atelier_keys",
+      "sku": "D-ATELIER-KEYS",
+      "name": "Atelier Low-Profile Wireless Keyboard",
+      "brand": "Atelier",
+      "product_type": "wireless keyboard",
+      "keywords": [
+        "keyboard"
+      ],
+      "price_minor": 459000,
+      "description": "Atelier Low-Profile Wireless Keyboard. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth",
+        "low-profile",
+        "backlit",
+        "aluminium",
+        "thai english keycaps"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "Atelier Thailand",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_atelier_keys.svg"
+    },
+    {
+      "id": "d_atelier_mouse",
+      "sku": "D-ATELIER-MOUSE",
+      "name": "Atelier Precision Wireless Mouse",
+      "brand": "Atelier",
+      "product_type": "wireless mouse",
+      "keywords": [
+        "mouse"
+      ],
+      "price_minor": 329000,
+      "description": "Atelier Precision Wireless Mouse. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth",
+        "8000 dpi",
+        "ergonomic",
+        "usb-c charging"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "Atelier Thailand",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_atelier_mouse.svg"
+    },
+    {
+      "id": "d_novatab_pro_13",
+      "sku": "D-NOVATAB-PRO-13",
+      "name": "NovaTab Pro 13 Tablet 256GB 5G",
+      "brand": "NovaTab",
+      "product_type": "tablet",
+      "keywords": [
+        "tablet",
+        "ipad-style",
+        "pad"
+      ],
+      "price_minor": 2990000,
+      "description": "NovaTab Pro 13 Tablet 256GB 5G. Mock demo product.",
+      "features": [
+        "13-inch oled display",
+        "256gb",
+        "5g",
+        "stylus included",
+        "keyboard cover support"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "NovaTab Thailand",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_novatab_pro_13.svg"
+    },
+    {
+      "id": "d_cleanbot_x1",
+      "sku": "D-CLEANBOT-X1",
+      "name": "CleanBot X1 Omni Robot Vacuum",
+      "brand": "CleanBot",
+      "product_type": "robot vacuum",
+      "keywords": [
+        "vacuum",
+        "vacuum cleaner",
+        "robot cleaner"
+      ],
+      "price_minor": 3290000,
+      "description": "CleanBot X1 Omni Robot Vacuum. Mock demo product.",
+      "features": [
+        "lidar navigation",
+        "self-emptying",
+        "self-washing mop",
+        "8000pa suction",
+        "pet hair",
+        "app control"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 36,
+        "provider": "CleanBot Thailand (official store)",
+        "terms": "3-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_cleanbot_x1.svg"
+    },
+    {
+      "id": "d_purepro_100",
+      "sku": "D-PUREPRO-100",
+      "name": "PurePro 100 Air Purifier (100 m²)",
+      "brand": "PurePro",
+      "product_type": "air purifier",
+      "keywords": [
+        "purifier",
+        "air cleaner",
+        "pm2.5",
+        "dust"
+      ],
+      "price_minor": 1590000,
+      "description": "PurePro 100 Air Purifier (100 m²). Mock demo product.",
+      "features": [
+        "true hepa h14",
+        "activated carbon",
+        "pm2.5 sensor",
+        "100 m2 room",
+        "app control",
+        "formaldehyde filter"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 36,
+        "provider": "PurePro Thailand",
+        "terms": "3-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_purepro_100.svg"
+    },
+    {
+      "id": "d_chef_dual_af",
+      "sku": "D-CHEF-DUAL-AF",
+      "name": "ChefLine Dual-Basket 9L Air Fryer",
+      "brand": "ChefLine",
+      "product_type": "air fryer",
+      "keywords": [
+        "fryer",
+        "oil-free fryer",
+        "kitchen"
+      ],
+      "price_minor": 549000,
+      "description": "ChefLine Dual-Basket 9L Air Fryer. Mock demo product.",
+      "features": [
+        "9 litre",
+        "dual basket",
+        "digital touch panel",
+        "dishwasher-safe basket",
+        "sync finish"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "ChefLine Thailand",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_chef_dual_af.svg"
+    },
+    {
+      "id": "d_barista_x",
+      "sku": "D-BARISTA-X",
+      "name": "BrewLab Barista X Automatic Espresso Machine",
+      "brand": "BrewLab",
+      "product_type": "coffee machine",
+      "keywords": [
+        "coffee maker",
+        "espresso machine",
+        "coffee",
+        "kitchen"
+      ],
+      "price_minor": 2490000,
+      "description": "BrewLab Barista X Automatic Espresso Machine. Mock demo product.",
+      "features": [
+        "bean to cup",
+        "built-in grinder",
+        "automatic milk frother",
+        "espresso",
+        "latte",
+        "cappuccino"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 36,
+        "provider": "BrewLab Thailand",
+        "terms": "3-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 1
+      },
+      "stock_count": 0,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/d_barista_x.svg"
+    }
+  ]
+}

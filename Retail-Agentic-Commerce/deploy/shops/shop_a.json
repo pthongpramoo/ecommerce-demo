@@ -1,0 +1,638 @@
+{
+  "shop_id": "shop_a",
+  "name": "Shop A",
+  "tagline": "Mock demo electronics store (Bangkok) · ships every Thursday",
+  "currency": "thb",
+  "tax_rate": 0.0,
+  "promotions_enabled": false,
+  "shop_url": "https://shop-a.demo.example",
+  "shipping": {
+    "id": "shipping_standard",
+    "title": "Standard Delivery",
+    "carrier": "Mock Express TH",
+    "fee_minor": 0
+  },
+  "products": [
+    {
+      "id": "a_aerosound_q5",
+      "sku": "A-AS-Q5-BLK",
+      "name": "AeroSound Q5 Wireless Noise-Cancelling Headphones",
+      "brand": "AeroSound",
+      "product_type": "over-ear headphones",
+      "keywords": [
+        "headphone",
+        "headset",
+        "over-ear",
+        "audio"
+      ],
+      "price_minor": 899000,
+      "description": "Over-ear wireless headphones with active noise cancelling, made for commuting and travel. Foldable with a carry case.",
+      "features": [
+        "wireless",
+        "bluetooth 5.3",
+        "active noise cancelling",
+        "30-hour battery",
+        "foldable",
+        "commuting"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "AeroSound Thailand",
+        "terms": "1-year local warranty, service centres in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_aerosound_q5.svg"
+    },
+    {
+      "id": "a_aerosound_q7_pro",
+      "sku": "A-AEROSOUND-Q7-PRO",
+      "name": "AeroSound Q7 Pro Wireless Noise-Cancelling Headphones",
+      "brand": "AeroSound",
+      "product_type": "over-ear headphones",
+      "keywords": [
+        "headphone",
+        "headset",
+        "over-ear",
+        "audio"
+      ],
+      "price_minor": 1299000,
+      "description": "Flagship over-ear headphones with adaptive noise cancelling and spatial audio.",
+      "features": [
+        "wireless",
+        "bluetooth 5.4",
+        "adaptive noise cancelling",
+        "40-hour battery",
+        "spatial audio"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "AeroSound Thailand",
+        "terms": "2-year local warranty"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_aerosound_q7_pro.svg"
+    },
+    {
+      "id": "a_aerosound_studio_wired",
+      "sku": "A-AEROSOUND-STUDIO-WIRED",
+      "name": "AeroSound Studio Wired Headphones",
+      "brand": "AeroSound",
+      "product_type": "over-ear headphones",
+      "keywords": [
+        "headphone",
+        "headset",
+        "over-ear",
+        "audio"
+      ],
+      "price_minor": 349000,
+      "description": "Wired studio headphones for home recording and monitoring.",
+      "features": [
+        "wired",
+        "3.5mm jack",
+        "studio monitoring",
+        "detachable cable"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "AeroSound Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_aerosound_studio_wired.svg"
+    },
+    {
+      "id": "a_aerobuds_anc",
+      "sku": "A-AEROBUDS-ANC",
+      "name": "AeroBuds ANC Wireless Earbuds",
+      "brand": "AeroSound",
+      "product_type": "true wireless earbuds",
+      "keywords": [
+        "earbud",
+        "earphone",
+        "in-ear",
+        "buds",
+        "audio"
+      ],
+      "price_minor": 429000,
+      "description": "Compact noise-cancelling earbuds with a wireless charging case.",
+      "features": [
+        "wireless",
+        "bluetooth 5.3",
+        "active noise cancelling",
+        "ipx4 water resistant",
+        "8-hour battery"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "AeroSound Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_aerobuds_anc.svg"
+    },
+    {
+      "id": "a_aerobox_go",
+      "sku": "A-AEROBOX-GO",
+      "name": "AeroBox Go Portable Bluetooth Speaker",
+      "brand": "AeroSound",
+      "product_type": "portable speaker",
+      "keywords": [
+        "speaker",
+        "bluetooth speaker",
+        "audio"
+      ],
+      "price_minor": 249000,
+      "description": "AeroBox Go Portable Bluetooth Speaker. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth 5.3",
+        "ip67 waterproof",
+        "12-hour battery",
+        "outdoor"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "AeroSound Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_aerobox_go.svg"
+    },
+    {
+      "id": "a_aerobox_party",
+      "sku": "A-AEROBOX-PARTY",
+      "name": "AeroBox Party Speaker with Lights",
+      "brand": "AeroSound",
+      "product_type": "portable speaker",
+      "keywords": [
+        "speaker",
+        "bluetooth speaker",
+        "audio"
+      ],
+      "price_minor": 799000,
+      "description": "AeroBox Party Speaker with Lights. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth 5.3",
+        "party lights",
+        "karaoke mic input",
+        "20-hour battery"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "AeroSound Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_aerobox_party.svg"
+    },
+    {
+      "id": "a_pulse_fit_5",
+      "sku": "A-PULSE-FIT-5",
+      "name": "Pulse Fit 5 Smartwatch",
+      "brand": "Pulse",
+      "product_type": "smartwatch",
+      "keywords": [
+        "smart watch",
+        "watch",
+        "wearable"
+      ],
+      "price_minor": 699000,
+      "description": "Pulse Fit 5 Smartwatch. Mock demo product.",
+      "features": [
+        "gps",
+        "heart rate",
+        "spo2",
+        "5atm water resistant",
+        "7-day battery",
+        "running",
+        "sleep tracking"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "Pulse Wearables Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_pulse_fit_5.svg"
+    },
+    {
+      "id": "a_pulse_fit_5_pro",
+      "sku": "A-PULSE-FIT-5-PRO",
+      "name": "Pulse Fit 5 Pro Smartwatch with LTE",
+      "brand": "Pulse",
+      "product_type": "smartwatch",
+      "keywords": [
+        "smart watch",
+        "watch",
+        "wearable"
+      ],
+      "price_minor": 1199000,
+      "description": "Pulse Fit 5 Pro Smartwatch with LTE. Mock demo product.",
+      "features": [
+        "gps",
+        "lte",
+        "heart rate",
+        "ecg",
+        "titanium case",
+        "5atm water resistant",
+        "running"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "Pulse Wearables Thailand",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_pulse_fit_5_pro.svg"
+    },
+    {
+      "id": "a_pulse_band_3",
+      "sku": "A-PULSE-BAND-3",
+      "name": "Pulse Band 3 Fitness Tracker",
+      "brand": "Pulse",
+      "product_type": "fitness band",
+      "keywords": [
+        "fitness tracker",
+        "activity tracker",
+        "band",
+        "wearable"
+      ],
+      "price_minor": 159000,
+      "description": "Pulse Band 3 Fitness Tracker. Mock demo product.",
+      "features": [
+        "heart rate",
+        "sleep tracking",
+        "5atm water resistant",
+        "14-day battery",
+        "step counter"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "Pulse Wearables Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_pulse_band_3.svg"
+    },
+    {
+      "id": "a_voltcell_20k",
+      "sku": "A-VOLTCELL-20K",
+      "name": "VoltCell 20,000 mAh Power Bank 65W",
+      "brand": "VoltCell",
+      "product_type": "power bank",
+      "keywords": [
+        "portable charger",
+        "battery pack",
+        "powerbank"
+      ],
+      "price_minor": 169000,
+      "description": "VoltCell 20,000 mAh Power Bank 65W. Mock demo product.",
+      "features": [
+        "20000mah",
+        "65w usb-c pd",
+        "fast charging",
+        "laptop charging",
+        "airline safe"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "VoltCell Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_voltcell_20k.svg"
+    },
+    {
+      "id": "a_voltcell_mag10",
+      "sku": "A-VOLTCELL-MAG10",
+      "name": "VoltCell Mag 10,000 mAh Magnetic Power Bank",
+      "brand": "VoltCell",
+      "product_type": "power bank",
+      "keywords": [
+        "portable charger",
+        "battery pack",
+        "powerbank"
+      ],
+      "price_minor": 129000,
+      "description": "VoltCell Mag 10,000 mAh Magnetic Power Bank. Mock demo product.",
+      "features": [
+        "10000mah",
+        "magnetic",
+        "wireless charging",
+        "20w usb-c pd",
+        "slim"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "VoltCell Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_voltcell_mag10.svg"
+    },
+    {
+      "id": "a_voltcell_gan65",
+      "sku": "A-VOLTCELL-GAN65",
+      "name": "VoltCell GaN 65W 3-Port USB-C Charger",
+      "brand": "VoltCell",
+      "product_type": "wall charger",
+      "keywords": [
+        "charger",
+        "usb-c charger",
+        "adapter",
+        "gan"
+      ],
+      "price_minor": 119000,
+      "description": "VoltCell GaN 65W 3-Port USB-C Charger. Mock demo product.",
+      "features": [
+        "65w",
+        "gan",
+        "usb-c pd",
+        "3 ports",
+        "foldable plug",
+        "laptop charging"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "VoltCell Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_voltcell_gan65.svg"
+    },
+    {
+      "id": "a_typeease_k3",
+      "sku": "A-TYPEEASE-K3",
+      "name": "TypeEase K3 Wireless Keyboard (Thai/English)",
+      "brand": "TypeEase",
+      "product_type": "wireless keyboard",
+      "keywords": [
+        "keyboard"
+      ],
+      "price_minor": 149000,
+      "description": "TypeEase K3 Wireless Keyboard (Thai/English). Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth",
+        "thai english keycaps",
+        "multi-device",
+        "quiet keys"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "TypeEase Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_typeease_k3.svg"
+    },
+    {
+      "id": "a_typeease_m2",
+      "sku": "A-TYPEEASE-M2",
+      "name": "TypeEase M2 Silent Wireless Mouse",
+      "brand": "TypeEase",
+      "product_type": "wireless mouse",
+      "keywords": [
+        "mouse"
+      ],
+      "price_minor": 59000,
+      "description": "TypeEase M2 Silent Wireless Mouse. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth",
+        "silent clicks",
+        "ergonomic",
+        "18-month battery"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "TypeEase Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_typeease_m2.svg"
+    },
+    {
+      "id": "a_novatab_11",
+      "sku": "A-NOVATAB-11",
+      "name": "NovaTab 11 Tablet 128GB Wi-Fi",
+      "brand": "NovaTab",
+      "product_type": "tablet",
+      "keywords": [
+        "tablet",
+        "ipad-style",
+        "pad"
+      ],
+      "price_minor": 999000,
+      "description": "NovaTab 11 Tablet 128GB Wi-Fi. Mock demo product.",
+      "features": [
+        "11-inch display",
+        "128gb",
+        "wi-fi",
+        "stylus support",
+        "8000mah battery",
+        "for students"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "NovaTab Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_novatab_11.svg"
+    },
+    {
+      "id": "a_homemate_r5",
+      "sku": "A-HOMEMATE-R5",
+      "name": "HomeMate R5 Robot Vacuum and Mop",
+      "brand": "HomeMate",
+      "product_type": "robot vacuum",
+      "keywords": [
+        "vacuum",
+        "vacuum cleaner",
+        "robot cleaner"
+      ],
+      "price_minor": 899000,
+      "description": "HomeMate R5 Robot Vacuum and Mop. Mock demo product.",
+      "features": [
+        "lidar navigation",
+        "mopping",
+        "app control",
+        "4000pa suction",
+        "pet hair"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "HomeMate Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_homemate_r5.svg"
+    },
+    {
+      "id": "a_homemate_af5",
+      "sku": "A-HOMEMATE-AF5",
+      "name": "HomeMate 5.5L Digital Air Fryer",
+      "brand": "HomeMate",
+      "product_type": "air fryer",
+      "keywords": [
+        "fryer",
+        "oil-free fryer",
+        "kitchen"
+      ],
+      "price_minor": 229000,
+      "description": "HomeMate 5.5L Digital Air Fryer. Mock demo product.",
+      "features": [
+        "5.5 litre",
+        "digital touch panel",
+        "8 presets",
+        "dishwasher-safe basket"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "HomeMate Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_homemate_af5.svg"
+    },
+    {
+      "id": "a_homemate_p300",
+      "sku": "A-HOMEMATE-P300",
+      "name": "HomeMate P300 Air Purifier (40 m²)",
+      "brand": "HomeMate",
+      "product_type": "air purifier",
+      "keywords": [
+        "purifier",
+        "air cleaner",
+        "pm2.5",
+        "dust"
+      ],
+      "price_minor": 459000,
+      "description": "HomeMate P300 Air Purifier (40 m²). Mock demo product.",
+      "features": [
+        "true hepa h13",
+        "pm2.5 sensor",
+        "40 m2 room",
+        "app control",
+        "quiet night mode"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 12,
+        "provider": "HomeMate Thailand",
+        "terms": "1-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "thursday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/a_homemate_p300.svg"
+    }
+  ]
+}

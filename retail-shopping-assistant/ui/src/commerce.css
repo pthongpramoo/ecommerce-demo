@@ -1,0 +1,362 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Multi-shop demo: partner-shop activity panel.
+ */
+
+.assistant-workspace--multishop {
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr) minmax(360px, 440px);
+}
+
+/* On narrower screens the conversation and the shops matter more than the
+   catalog detail panel, which has nothing to show in the partner-shop flow. */
+@media (max-width: 1500px) {
+  .assistant-workspace--multishop {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+  }
+
+  .assistant-workspace--multishop .product-detail-panel {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .assistant-workspace--multishop {
+    grid-template-columns: 1fr;
+  }
+
+  .commerce-panel {
+    order: 2;
+    min-height: 480px;
+  }
+}
+
+.commerce-panel {
+  background: var(--panel);
+  border: 1px solid rgba(23, 23, 23, 0.04);
+  border-radius: 18px;
+  box-shadow:
+    0 1px 2px rgba(23, 23, 23, 0.03),
+    0 12px 32px rgba(23, 23, 23, 0.07),
+    0 32px 64px rgba(23, 23, 23, 0.04);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.commerce-panel__header {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 18px 12px;
+}
+
+.commerce-panel__header h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 2px 0 0;
+}
+
+.commerce-panel__eyebrow {
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.commerce-panel__live {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  padding: 2px 9px;
+}
+
+.commerce-panel__live.is-live {
+  border-color: var(--primary);
+  color: #4f7d00;
+}
+
+.commerce-panel__shops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 18px 0;
+}
+
+.commerce-chip {
+  background: rgba(118, 185, 0, 0.12);
+  border-radius: 999px;
+  color: #3f6400;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 3px 10px;
+}
+
+.commerce-chip--muted {
+  background: var(--panel-soft);
+  color: var(--muted);
+}
+
+.commerce-steps {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(5, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 14px 18px 12px;
+}
+
+.commerce-step {
+  color: var(--muted);
+  font-size: 0.66rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.commerce-step__dot {
+  background: var(--line);
+  border-radius: 999px;
+  display: block;
+  height: 6px;
+  margin-bottom: 6px;
+}
+
+.commerce-step--done .commerce-step__dot {
+  background: var(--primary);
+}
+
+.commerce-step--active {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.commerce-step--active .commerce-step__dot {
+  animation: commerce-pulse 1.2s ease-in-out infinite;
+  background: var(--amber);
+}
+
+.commerce-step--declined {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.commerce-step--declined .commerce-step__dot {
+  background: var(--danger);
+}
+
+@keyframes commerce-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.commerce-panel__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 18px 18px;
+}
+
+.commerce-empty {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.commerce-section {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 4px;
+}
+
+.commerce-section h3 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.commerce-offer {
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 64px minmax(0, 1fr);
+  margin-bottom: 8px;
+  padding: 8px;
+}
+
+.commerce-offer img {
+  border-radius: 8px;
+  height: 64px;
+  object-fit: cover;
+  width: 64px;
+}
+
+.commerce-offer p {
+  margin: 0;
+}
+
+.commerce-offer__shop {
+  color: #4f7d00;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.commerce-offer__name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.commerce-offer__meta {
+  color: var(--muted);
+  font-size: 0.74rem;
+  margin-top: 2px !important;
+}
+
+.commerce-offer__meta strong {
+  color: var(--ink);
+}
+
+.commerce-excluded summary {
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.74rem;
+}
+
+.commerce-excluded ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.commerce-excluded li {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.72rem;
+  padding: 4px 0;
+}
+
+.commerce-excluded em {
+  color: var(--danger);
+  font-style: normal;
+}
+
+.commerce-cart {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.commerce-cart--completed {
+  border-left-color: var(--primary);
+}
+
+.commerce-cart--canceled {
+  border-left-color: var(--danger);
+}
+
+.commerce-cart__badge {
+  color: var(--amber);
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.commerce-cart--completed .commerce-cart__badge {
+  color: #4f7d00;
+}
+
+.commerce-cart--canceled .commerce-cart__badge {
+  color: var(--danger);
+}
+
+.commerce-cart p {
+  margin: 0;
+}
+
+.commerce-cart__line,
+.commerce-cart__total {
+  display: flex;
+  font-size: 0.8rem;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.commerce-cart__total {
+  border-top: 1px dashed var(--line);
+  margin-top: 6px !important;
+  padding-top: 6px;
+}
+
+.commerce-cart__meta {
+  color: var(--muted);
+  font-size: 0.72rem;
+  margin-top: 4px !important;
+}
+
+.commerce-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+}
+
+.commerce-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.commerce-log__row {
+  display: grid;
+  font-size: 0.72rem;
+  gap: 8px;
+  grid-template-columns: 52px minmax(0, 1fr);
+  padding: 3px 0;
+}
+
+.commerce-log__time {
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ACP paths carry session ids; wrap them rather than widen the panel. */
+.commerce-log .commerce-mono {
+  overflow-wrap: anywhere;
+}
+
+.commerce-log__row--stage {
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.commerce-log__row--gate {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.commerce-log i {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.commerce-log i.ok {
+  color: #4f7d00;
+}
+
+.commerce-log i.bad {
+  color: var(--danger);
+}

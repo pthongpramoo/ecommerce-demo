@@ -1,0 +1,217 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Booth multi-shop demo overlay.
+#
+# One platform shopping assistant (this blueprint) coordinates four independent
+# mock shops (Shop A-D). Each shop is a Retail Agentic Commerce merchant
+# instance with its own catalog profile, database and PSP, speaking ACP REST.
+# A thin commerce connector sits between the assistant and the shops.
+#
+#   docker compose -f docker-compose.yaml -f docker-compose.multishop.yaml up -d --build
+#
+# Expects the Retail-Agentic-Commerce repository checked out next to this one
+# (override with RAC_DIR). All shops, prices, deliveries and payments are mock.
+
+x-merchant-build: &merchant_build
+  context: ${RAC_DIR:-../Retail-Agentic-Commerce}
+  dockerfile: src/merchant/Dockerfile
+x-psp-build: &psp_build
+  context: ${RAC_DIR:-../Retail-Agentic-Commerce}
+  dockerfile: src/payment/Dockerfile
+x-shops-mount: &shops_mount ${RAC_DIR:-../Retail-Agentic-Commerce}/deploy/shops:/shops:ro
+
+# Every shop runs the same merchant and PSP images (built once, by shop-a) with
+# its own catalog profile, database and keys. To add a shop: copy a shop pair
+# here, add its profile under deploy/shops/, and list it in
+# shared/configs/commerce_connector/shops.yaml.
+services:
+  shop-a:
+    image: demo-shop-merchant:local
+    build: *merchant_build
+    container_name: shop-a
+    environment: &shop_a_env
+      - DATABASE_URL=sqlite:////data/shop_a.db
+      - SHOP_PROFILE_PATH=/shops/shop_a.json
+      - SHOP_IMAGES_DIR=/shops/images
+      - MERCHANT_API_KEY=${SHOP_A_API_KEY:-shop-a-demo-key}
+      - PSP_API_KEY=${SHOP_A_PSP_API_KEY:-shop-a-psp-demo-key}
+      - DEMO_TODAY=${DEMO_TODAY:-}
+      # No post-purchase agent or client webhook receiver in this demo; the
+      # merchant logs the failed delivery and carries on (non-blocking).
+      - POST_PURCHASE_AGENT_URL=http://localhost:9
+      - WEBHOOK_URL=http://localhost:9/webhooks/acp
+    volumes:
+      - shop-a-data:/data
+      - *shops_mount
+    networks:
+      - shopping-network
+
+  # The PSP seeds the merchant tables too, so it must load the same profile.
+  shop-a-psp:
+    image: demo-shop-psp:local
+    build: *psp_build
+    container_name: shop-a-psp
+    environment: *shop_a_env
+    volumes:
+      - shop-a-data:/data
+      - *shops_mount
+    networks:
+      - shopping-network
+
+  shop-b:
+    image: demo-shop-merchant:local
+    pull_policy: never
+    container_name: shop-b
+    environment: &shop_b_env
+      - DATABASE_URL=sqlite:////data/shop_b.db
+      - SHOP_PROFILE_PATH=/shops/shop_b.json
+      - SHOP_IMAGES_DIR=/shops/images
+      - MERCHANT_API_KEY=${SHOP_B_API_KEY:-shop-b-demo-key}
+      - PSP_API_KEY=${SHOP_B_PSP_API_KEY:-shop-b-psp-demo-key}
+      - DEMO_TODAY=${DEMO_TODAY:-}
+      # No post-purchase agent or client webhook receiver in this demo; the
+      # merchant logs the failed delivery and carries on (non-blocking).
+      - POST_PURCHASE_AGENT_URL=http://localhost:9
+      - WEBHOOK_URL=http://localhost:9/webhooks/acp
+    volumes:
+      - shop-b-data:/data
+      - *shops_mount
+    networks:
+      - shopping-network
+
+  # The PSP seeds the merchant tables too, so it must load the same profile.
+  shop-b-psp:
+    image: demo-shop-psp:local
+    pull_policy: never
+    container_name: shop-b-psp
+    environment: *shop_b_env
+    volumes:
+      - shop-b-data:/data
+      - *shops_mount
+    networks:
+      - shopping-network
+
+  shop-c:
+    image: demo-shop-merchant:local
+    pull_policy: never
+    container_name: shop-c
+    environment: &shop_c_env
+      - DATABASE_URL=sqlite:////data/shop_c.db
+      - SHOP_PROFILE_PATH=/shops/shop_c.json
+      - SHOP_IMAGES_DIR=/shops/images
+      - MERCHANT_API_KEY=${SHOP_C_API_KEY:-shop-c-demo-key}
+      - PSP_API_KEY=${SHOP_C_PSP_API_KEY:-shop-c-psp-demo-key}
+      - DEMO_TODAY=${DEMO_TODAY:-}
+      # No post-purchase agent or client webhook receiver in this demo; the
+      # merchant logs the failed delivery and carries on (non-blocking).
+      - POST_PURCHASE_AGENT_URL=http://localhost:9
+      - WEBHOOK_URL=http://localhost:9/webhooks/acp
+    volumes:
+      - shop-c-data:/data
+      - *shops_mount
+    networks:
+      - shopping-network
+
+  # The PSP seeds the merchant tables too, so it must load the same profile.
+  shop-c-psp:
+    image: demo-shop-psp:local
+    pull_policy: never
+    container_name: shop-c-psp
+    environment: *shop_c_env
+    volumes:
+      - shop-c-data:/data
+      - *shops_mount
+    networks:
+      - shopping-network
+
+  shop-d:
+    image: demo-shop-merchant:local
+    pull_policy: never
+    container_name: shop-d
+    environment: &shop_d_env
+      - DATABASE_URL=sqlite:////data/shop_d.db
+      - SHOP_PROFILE_PATH=/shops/shop_d.json
+      - SHOP_IMAGES_DIR=/shops/images
+      - MERCHANT_API_KEY=${SHOP_D_API_KEY:-shop-d-demo-key}
+      - PSP_API_KEY=${SHOP_D_PSP_API_KEY:-shop-d-psp-demo-key}
+      - DEMO_TODAY=${DEMO_TODAY:-}
+      # No post-purchase agent or client webhook receiver in this demo; the
+      # merchant logs the failed delivery and carries on (non-blocking).
+      - POST_PURCHASE_AGENT_URL=http://localhost:9
+      - WEBHOOK_URL=http://localhost:9/webhooks/acp
+    volumes:
+      - shop-d-data:/data
+      - *shops_mount
+    networks:
+      - shopping-network
+
+  # The PSP seeds the merchant tables too, so it must load the same profile.
+  shop-d-psp:
+    image: demo-shop-psp:local
+    pull_policy: never
+    container_name: shop-d-psp
+    environment: *shop_d_env
+    volumes:
+      - shop-d-data:/data
+      - *shops_mount
+    networks:
+      - shopping-network
+
+  commerce-connector:
+    build:
+      context: ./commerce_connector
+    container_name: commerce-connector
+    ports:
+      - "127.0.0.1:8020:8020"
+    environment:
+      - COMMERCE_CONNECTOR_CONFIG=/app/configs/commerce_connector/shops.yaml
+      - DEMO_TODAY=${DEMO_TODAY:-}
+      - SHOP_A_URL=http://shop-a:8000
+      - SHOP_A_API_KEY=${SHOP_A_API_KEY:-shop-a-demo-key}
+      - SHOP_A_PSP_URL=http://shop-a-psp:8001
+      - SHOP_A_PSP_API_KEY=${SHOP_A_PSP_API_KEY:-shop-a-psp-demo-key}
+      - SHOP_B_URL=http://shop-b:8000
+      - SHOP_B_API_KEY=${SHOP_B_API_KEY:-shop-b-demo-key}
+      - SHOP_B_PSP_URL=http://shop-b-psp:8001
+      - SHOP_B_PSP_API_KEY=${SHOP_B_PSP_API_KEY:-shop-b-psp-demo-key}
+      - SHOP_C_URL=http://shop-c:8000
+      - SHOP_C_API_KEY=${SHOP_C_API_KEY:-shop-c-demo-key}
+      - SHOP_C_PSP_URL=http://shop-c-psp:8001
+      - SHOP_C_PSP_API_KEY=${SHOP_C_PSP_API_KEY:-shop-c-psp-demo-key}
+      - SHOP_D_URL=http://shop-d:8000
+      - SHOP_D_API_KEY=${SHOP_D_API_KEY:-shop-d-demo-key}
+      - SHOP_D_PSP_URL=http://shop-d-psp:8001
+      - SHOP_D_PSP_API_KEY=${SHOP_D_PSP_API_KEY:-shop-d-psp-demo-key}
+    volumes:
+      - ./shared/configs:/app/configs:ro
+    depends_on:
+      - shop-a
+      - shop-a-psp
+      - shop-b
+      - shop-b-psp
+      - shop-c
+      - shop-c-psp
+      - shop-d
+      - shop-d-psp
+    networks:
+      - shopping-network
+
+  orchestrator:
+    environment:
+      - COMMERCE_CONNECTOR_URL=http://commerce-connector:8020
+      - DEMO_TODAY=${DEMO_TODAY:-}
+    depends_on:
+      - commerce-connector
+
+  nginx:
+    volumes:
+      - ./nginx.multishop.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - commerce-connector
+
+volumes:
+  shop-a-data:
+  shop-b-data:
+  shop-c-data:
+  shop-d-data:

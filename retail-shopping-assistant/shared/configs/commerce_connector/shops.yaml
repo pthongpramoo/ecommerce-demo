@@ -1,0 +1,47 @@
+# Participating shops for the multi-shop demo. All shops, products, prices,
+# delivery dates and warranties are mock data. Each shop is an independent
+# Retail Agentic Commerce merchant instance speaking ACP REST, with its own PSP.
+shops:
+  - shop_id: shop_a
+    name: Shop A
+    base_url: ${SHOP_A_URL}
+    api_key: ${SHOP_A_API_KEY}
+    psp_url: ${SHOP_A_PSP_URL}
+    psp_api_key: ${SHOP_A_PSP_API_KEY}
+  - shop_id: shop_b
+    name: Shop B
+    base_url: ${SHOP_B_URL}
+    api_key: ${SHOP_B_API_KEY}
+    psp_url: ${SHOP_B_PSP_URL}
+    psp_api_key: ${SHOP_B_PSP_API_KEY}
+  - shop_id: shop_c
+    name: Shop C
+    base_url: ${SHOP_C_URL}
+    api_key: ${SHOP_C_API_KEY}
+    psp_url: ${SHOP_C_PSP_URL}
+    psp_api_key: ${SHOP_C_PSP_API_KEY}
+  - shop_id: shop_d
+    name: Shop D
+    base_url: ${SHOP_D_URL}
+    api_key: ${SHOP_D_API_KEY}
+    psp_url: ${SHOP_D_PSP_URL}
+    psp_api_key: ${SHOP_D_PSP_API_KEY}
+
+# The demo shopper's details sent to the selected shop at cart and checkout.
+# Mock values only; the card is the standard test number accepted by the mock PSP.
+demo_buyer:
+  buyer:
+    first_name: Demo
+    last_name: Shopper
+    email: demo.shopper@example.com
+  address:
+    name: Demo Shopper
+    line_one: 1 Demo Road
+    city: Bangkok
+    state: TH-10
+    country: TH
+    postal_code: "10110"
+  card:
+    number: "4242424242424242"
+    exp_month: "12"
+    exp_year: "2030"

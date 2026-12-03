@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Electronics and gadgets from partner shops">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f6f1"/>
+      <stop offset="1" stop-color="#e4ecd8"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3a4a"/>
+      <stop offset="1" stop-color="#121a23"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9be22d"/>
+      <stop offset="1" stop-color="#5e9400"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#1f2a37" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <circle cx="330" cy="70" r="120" fill="#ffffff" opacity="0.55"/>
+  <circle cx="40" cy="420" r="140" fill="#ffffff" opacity="0.4"/>
+
+  <!-- dotted links between products, like a comparison -->
+  <g fill="none" stroke="#76b900" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.8">
+    <path d="M128 222 C 160 250, 210 250, 250 236"/>
+    <path d="M104 318 C 110 340, 112 360, 110 380"/>
+    <path d="M268 330 C 250 360, 240 380, 232 400"/>
+  </g>
+
+  <!-- headphones -->
+  <g filter="url(#shadow)">
+    <path d="M120 175 C 120 75, 280 75, 280 175" fill="none" stroke="#1f2a37" stroke-width="15" stroke-linecap="round"/>
+    <path d="M128 150 C 138 100, 262 100, 272 150" fill="none" stroke="#3a4a5c" stroke-width="5" stroke-linecap="round"/>
+    <rect x="96" y="150" width="54" height="86" rx="24" fill="#1f2a37"/>
+    <rect x="250" y="150" width="54" height="86" rx="24" fill="#1f2a37"/>
+    <rect x="110" y="162" width="26" height="62" rx="12" fill="url(#glow)"/>
+    <rect x="264" y="162" width="26" height="62" rx="12" fill="url(#glow)"/>
+  </g>
+
+  <!-- smartwatch -->
+  <g filter="url(#shadow)" transform="translate(52 262) rotate(-10)">
+    <rect x="22" y="-28" width="40" height="150" rx="14" fill="#3a4a5c"/>
+    <rect x="0" y="14" width="84" height="84" rx="24" fill="#1f2a37"/>
+    <rect x="9" y="23" width="66" height="66" rx="18" fill="url(#screen)"/>
+    <circle cx="42" cy="56" r="22" fill="none" stroke="#2f3d4c" stroke-width="6"/>
+    <path d="M42 34 A 22 22 0 1 1 22 66" fill="none" stroke="#76b900" stroke-width="6" stroke-linecap="round"/>
+    <rect x="84" y="44" width="6" height="18" rx="3" fill="#3a4a5c"/>
+  </g>
+
+  <!-- phone -->
+  <g filter="url(#shadow)" transform="translate(268 246) rotate(8) scale(0.86)">
+    <rect x="0" y="0" width="96" height="182" rx="18" fill="#1f2a37"/>
+    <rect x="7" y="7" width="82" height="168" rx="13" fill="url(#screen)"/>
+    <rect x="36" y="13" width="24" height="7" rx="3.5" fill="#1f2a37"/>
+    <rect x="18" y="34" width="60" height="44" rx="8" fill="#76b900" opacity="0.9"/>
+    <rect x="18" y="88" width="60" height="7" rx="3.5" fill="#9fb0c2" opacity="0.7"/>
+    <rect x="18" y="102" width="42" height="7" rx="3.5" fill="#9fb0c2" opacity="0.5"/>
+    <rect x="18" y="128" width="60" height="26" rx="13" fill="#76b900"/>
+  </g>
+
+  <!-- earbuds case -->
+  <g filter="url(#shadow)" transform="translate(62 384)">
+    <rect x="0" y="0" width="92" height="64" rx="30" fill="#ffffff"/>
+    <path d="M4 26 H 88" stroke="#d7ddd2" stroke-width="2"/>
+    <circle cx="30" cy="40" r="10" fill="#1f2a37"/>
+    <circle cx="62" cy="40" r="10" fill="#1f2a37"/>
+    <circle cx="30" cy="40" r="4" fill="#76b900"/>
+    <circle cx="62" cy="40" r="4" fill="#76b900"/>
+  </g>
+
+  <!-- power bank -->
+  <g filter="url(#shadow)" transform="translate(172 404) scale(0.92)">
+    <rect x="0" y="0" width="104" height="58" rx="14" fill="#3a4a5c"/>
+    <path d="M58 12 L 42 32 H 54 L 48 48 L 66 26 H 54 Z" fill="#9be22d"/>
+    <rect x="80" y="22" width="12" height="14" rx="3" fill="#1f2a37"/>
+  </g>
+
+  <!-- speaker -->
+  <g filter="url(#shadow)" transform="translate(316 410) scale(0.9)">
+    <rect x="0" y="0" width="70" height="78" rx="26" fill="#1f2a37"/>
+    <circle cx="35" cy="42" r="22" fill="url(#glow)"/>
+    <circle cx="35" cy="42" r="8" fill="#1f2a37"/>
+    <circle cx="35" cy="12" r="4" fill="#9be22d"/>
+  </g>
+
+</svg>

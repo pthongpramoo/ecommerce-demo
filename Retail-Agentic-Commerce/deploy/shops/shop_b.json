@@ -1,0 +1,571 @@
+{
+  "shop_id": "shop_b",
+  "name": "Shop B",
+  "tagline": "Mock demo authorised distributor (Bangkok) · ships every Friday",
+  "currency": "thb",
+  "tax_rate": 0.0,
+  "promotions_enabled": false,
+  "shop_url": "https://shop-b.demo.example",
+  "shipping": {
+    "id": "shipping_standard",
+    "title": "Standard Delivery",
+    "carrier": "Mock Courier TH",
+    "fee_minor": 0
+  },
+  "products": [
+    {
+      "id": "b_quietwave_2",
+      "sku": "B-QW2-MNT",
+      "name": "QuietWave 2 Wireless Noise-Cancelling Headphones",
+      "brand": "QuietWave",
+      "product_type": "over-ear headphones",
+      "keywords": [
+        "headphone",
+        "headset",
+        "over-ear",
+        "audio"
+      ],
+      "price_minor": 949000,
+      "description": "Over-ear wireless headphones with hybrid active noise cancelling and a commute mode for trains and buses.",
+      "features": [
+        "wireless",
+        "bluetooth 5.4",
+        "hybrid active noise cancelling",
+        "commute mode",
+        "35-hour battery"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "QuietWave Thailand (authorised distributor)",
+        "terms": "2-year local warranty"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_quietwave_2.svg"
+    },
+    {
+      "id": "b_quietwave_max_import",
+      "sku": "B-QUIETWAVE-MAX-IMPORT",
+      "name": "QuietWave Max Wireless Noise-Cancelling Headphones (Import)",
+      "brand": "QuietWave",
+      "product_type": "over-ear headphones",
+      "keywords": [
+        "headphone",
+        "headset",
+        "over-ear",
+        "audio"
+      ],
+      "price_minor": 920000,
+      "description": "Parallel-import QuietWave Max. Not covered by the Thai distributor.",
+      "features": [
+        "wireless",
+        "bluetooth 5.4",
+        "active noise cancelling",
+        "40-hour battery"
+      ],
+      "warranty": {
+        "local": false,
+        "months": 12,
+        "provider": "Overseas seller",
+        "terms": "12-month international warranty, no Thai service centre"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_quietwave_max_import.svg"
+    },
+    {
+      "id": "b_quietwave_lite",
+      "sku": "B-QUIETWAVE-LITE",
+      "name": "QuietWave Lite Wireless Noise-Cancelling Headphones",
+      "brand": "QuietWave",
+      "product_type": "on-ear headphones",
+      "keywords": [
+        "headphone",
+        "headset",
+        "on-ear",
+        "audio"
+      ],
+      "price_minor": 599000,
+      "description": "Lightweight on-ear headphones. Back-ordered.",
+      "features": [
+        "wireless",
+        "bluetooth 5.3",
+        "active noise cancelling",
+        "25-hour battery",
+        "lightweight"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "QuietWave Thailand (authorised distributor)",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "lead_days": 9
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_quietwave_lite.svg"
+    },
+    {
+      "id": "b_quietwave_buds_2",
+      "sku": "B-QUIETWAVE-BUDS-2",
+      "name": "QuietWave Buds 2 Noise-Cancelling Earbuds",
+      "brand": "QuietWave",
+      "product_type": "true wireless earbuds",
+      "keywords": [
+        "earbud",
+        "earphone",
+        "in-ear",
+        "buds",
+        "audio"
+      ],
+      "price_minor": 549000,
+      "description": "QuietWave Buds 2 Noise-Cancelling Earbuds. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth 5.4",
+        "active noise cancelling",
+        "ipx5 water resistant",
+        "multipoint"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "QuietWave Thailand (authorised distributor)",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_quietwave_buds_2.svg"
+    },
+    {
+      "id": "b_quietwave_sport",
+      "sku": "B-QUIETWAVE-SPORT",
+      "name": "QuietWave Sport Open-Ear Earbuds",
+      "brand": "QuietWave",
+      "product_type": "true wireless earbuds",
+      "keywords": [
+        "earbud",
+        "earphone",
+        "in-ear",
+        "buds",
+        "audio"
+      ],
+      "price_minor": 329000,
+      "description": "QuietWave Sport Open-Ear Earbuds. Mock demo product.",
+      "features": [
+        "wireless",
+        "open-ear",
+        "ipx7 waterproof",
+        "running",
+        "ear hooks"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "QuietWave Thailand (authorised distributor)",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_quietwave_sport.svg"
+    },
+    {
+      "id": "b_soundcube_mini",
+      "sku": "B-SOUNDCUBE-MINI",
+      "name": "SoundCube Mini Bluetooth Speaker",
+      "brand": "SoundCube",
+      "product_type": "portable speaker",
+      "keywords": [
+        "speaker",
+        "bluetooth speaker",
+        "audio"
+      ],
+      "price_minor": 189000,
+      "description": "SoundCube Mini Bluetooth Speaker. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth 5.3",
+        "ip67 waterproof",
+        "10-hour battery"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "SoundCube Thailand",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_soundcube_mini.svg"
+    },
+    {
+      "id": "b_orbit_watch_s",
+      "sku": "B-ORBIT-WATCH-S",
+      "name": "Orbit Watch S Smartwatch",
+      "brand": "Orbit",
+      "product_type": "smartwatch",
+      "keywords": [
+        "smart watch",
+        "watch",
+        "wearable"
+      ],
+      "price_minor": 849000,
+      "description": "Orbit Watch S Smartwatch. Mock demo product.",
+      "features": [
+        "gps",
+        "heart rate",
+        "spo2",
+        "amoled display",
+        "5atm water resistant",
+        "10-day battery",
+        "running",
+        "sleep tracking"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "Orbit Thailand (authorised distributor)",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_orbit_watch_s.svg"
+    },
+    {
+      "id": "b_orbit_watch_kids",
+      "sku": "B-ORBIT-WATCH-KIDS",
+      "name": "Orbit Kids Watch with GPS",
+      "brand": "Orbit",
+      "product_type": "smartwatch",
+      "keywords": [
+        "smart watch",
+        "watch",
+        "wearable"
+      ],
+      "price_minor": 399000,
+      "description": "Orbit Kids Watch with GPS. Mock demo product.",
+      "features": [
+        "gps",
+        "4g calling",
+        "sos button",
+        "parent app",
+        "ip68"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "Orbit Thailand (authorised distributor)",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_orbit_watch_kids.svg"
+    },
+    {
+      "id": "b_orbit_band_pro",
+      "sku": "B-ORBIT-BAND-PRO",
+      "name": "Orbit Band Pro Fitness Tracker",
+      "brand": "Orbit",
+      "product_type": "fitness band",
+      "keywords": [
+        "fitness tracker",
+        "activity tracker",
+        "band",
+        "wearable"
+      ],
+      "price_minor": 229000,
+      "description": "Orbit Band Pro Fitness Tracker. Mock demo product.",
+      "features": [
+        "gps",
+        "heart rate",
+        "spo2",
+        "5atm water resistant",
+        "12-day battery",
+        "sleep tracking"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "Orbit Thailand (authorised distributor)",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_orbit_band_pro.svg"
+    },
+    {
+      "id": "b_chargelab_25k",
+      "sku": "B-CHARGELAB-25K",
+      "name": "ChargeLab 25,000 mAh Power Bank 100W",
+      "brand": "ChargeLab",
+      "product_type": "power bank",
+      "keywords": [
+        "portable charger",
+        "battery pack",
+        "powerbank"
+      ],
+      "price_minor": 259000,
+      "description": "ChargeLab 25,000 mAh Power Bank 100W. Mock demo product.",
+      "features": [
+        "25000mah",
+        "100w usb-c pd",
+        "fast charging",
+        "laptop charging",
+        "display"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "ChargeLab Thailand",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_chargelab_25k.svg"
+    },
+    {
+      "id": "b_chargelab_gan100",
+      "sku": "B-CHARGELAB-GAN100",
+      "name": "ChargeLab GaN 100W 4-Port Charger",
+      "brand": "ChargeLab",
+      "product_type": "wall charger",
+      "keywords": [
+        "charger",
+        "usb-c charger",
+        "adapter",
+        "gan"
+      ],
+      "price_minor": 199000,
+      "description": "ChargeLab GaN 100W 4-Port Charger. Mock demo product.",
+      "features": [
+        "100w",
+        "gan",
+        "usb-c pd",
+        "4 ports",
+        "laptop charging"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "ChargeLab Thailand",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_chargelab_gan100.svg"
+    },
+    {
+      "id": "b_keyflow_mx",
+      "sku": "B-KEYFLOW-MX",
+      "name": "KeyFlow MX Mechanical Wireless Keyboard",
+      "brand": "KeyFlow",
+      "product_type": "wireless keyboard",
+      "keywords": [
+        "keyboard"
+      ],
+      "price_minor": 349000,
+      "description": "KeyFlow MX Mechanical Wireless Keyboard. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth",
+        "mechanical",
+        "backlit",
+        "thai english keycaps",
+        "multi-device"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "KeyFlow Thailand",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_keyflow_mx.svg"
+    },
+    {
+      "id": "b_keyflow_ergo_mouse",
+      "sku": "B-KEYFLOW-ERGO-MOUSE",
+      "name": "KeyFlow Ergo Vertical Wireless Mouse",
+      "brand": "KeyFlow",
+      "product_type": "wireless mouse",
+      "keywords": [
+        "mouse"
+      ],
+      "price_minor": 129000,
+      "description": "KeyFlow Ergo Vertical Wireless Mouse. Mock demo product.",
+      "features": [
+        "wireless",
+        "bluetooth",
+        "ergonomic",
+        "vertical",
+        "rechargeable"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "KeyFlow Thailand",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_keyflow_ergo_mouse.svg"
+    },
+    {
+      "id": "b_cleanair_pro",
+      "sku": "B-CLEANAIR-PRO",
+      "name": "CleanAir Pro 60 Air Purifier (60 m²)",
+      "brand": "CleanAir",
+      "product_type": "air purifier",
+      "keywords": [
+        "purifier",
+        "air cleaner",
+        "pm2.5",
+        "dust"
+      ],
+      "price_minor": 799000,
+      "description": "CleanAir Pro 60 Air Purifier (60 m²). Mock demo product.",
+      "features": [
+        "true hepa h13",
+        "activated carbon",
+        "pm2.5 sensor",
+        "60 m2 room",
+        "app control"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "CleanAir Thailand (authorised distributor)",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_cleanair_pro.svg"
+    },
+    {
+      "id": "b_cleanbot_s8",
+      "sku": "B-CLEANBOT-S8",
+      "name": "CleanBot S8 Robot Vacuum with Self-Empty Dock",
+      "brand": "CleanBot",
+      "product_type": "robot vacuum",
+      "keywords": [
+        "vacuum",
+        "vacuum cleaner",
+        "robot cleaner"
+      ],
+      "price_minor": 1499000,
+      "description": "CleanBot S8 Robot Vacuum with Self-Empty Dock. Mock demo product.",
+      "features": [
+        "lidar navigation",
+        "self-emptying",
+        "mopping",
+        "5000pa suction",
+        "app control",
+        "pet hair"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "CleanBot Thailand (authorised distributor)",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_cleanbot_s8.svg"
+    },
+    {
+      "id": "b_brewlab_one",
+      "sku": "B-BREWLAB-ONE",
+      "name": "BrewLab One Espresso Machine",
+      "brand": "BrewLab",
+      "product_type": "coffee machine",
+      "keywords": [
+        "coffee maker",
+        "espresso machine",
+        "coffee",
+        "kitchen"
+      ],
+      "price_minor": 649000,
+      "description": "BrewLab One Espresso Machine. Mock demo product.",
+      "features": [
+        "15 bar pump",
+        "milk frother",
+        "espresso",
+        "cappuccino",
+        "1.2 litre tank"
+      ],
+      "warranty": {
+        "local": true,
+        "months": 24,
+        "provider": "BrewLab Thailand",
+        "terms": "2-year local warranty, service in Thailand"
+      },
+      "delivery": {
+        "weekday": "friday",
+        "min_lead_days": 1
+      },
+      "stock_count": 20,
+      "min_margin": 0.12,
+      "image_url": "/shop-images/b_brewlab_one.svg"
+    }
+  ]
+}
