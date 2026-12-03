@@ -45,3 +45,29 @@ demo_buyer:
     number: "4242424242424242"
     exp_month: "12"
     exp_year: "2030"
+
+# Coupons the demo shopper has saved on the platform. The platform only keeps
+# the codes and how they read on the shopper's coupon card; each shop decides
+# whether a code is valid and how much it takes off (ACP discount extension).
+# BLACKFRIDAY has expired, so Shop A rejects it: the panel shows why.
+saved_coupons:
+  - code: AERO300
+    shop_id: shop_a
+    label: "฿300 off at Shop A on orders from ฿5,000"
+    label_th: "ลด ฿300 ที่ Shop A เมื่อซื้อครบ ฿5,000"
+  - code: BLACKFRIDAY
+    shop_id: shop_a
+    label: "15% off everything at Shop A (Black Friday)"
+    label_th: "ลด 15% ทุกรายการที่ Shop A (Black Friday)"
+  - code: QW500
+    shop_id: shop_b
+    label: "฿500 off headphones and earbuds at Shop B from ฿8,000"
+    label_th: "ลด ฿500 หูฟังและหูฟังไร้สายที่ Shop B เมื่อซื้อครบ ฿8,000"
+  - code: CSAVE100
+    shop_id: shop_c
+    label: "฿100 off at Shop C on orders from ฿1,000"
+    label_th: "ลด ฿100 ที่ Shop C เมื่อซื้อครบ ฿1,000"
+  - code: HOME10
+    shop_id: shop_d
+    label: "10% off home appliances at Shop D"
+    label_th: "ลด 10% เครื่องใช้ไฟฟ้าในบ้านที่ Shop D"

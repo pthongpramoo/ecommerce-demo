@@ -21,7 +21,7 @@
     "cart-management": "Cart reads, item add, remove, and quantity update. Use whenever the shopper asks to inspect or manage their cart, including alongside a styling or product-discovery request. It can find a product the shopper names, so adding one needs no other skill.",
     "catalog-questions": "Questions about the shop rather than about a product \u2014 the most or least expensive thing, whether anything falls in a price range, what departments exist and how much they hold. Use when the shopper is asking what the catalog contains, not asking to see a kind of product.",
     "destination-weather": "What conditions will be like at a place and time. Use whenever the turn needs a forecast. That covers the shopper asking about the weather, heat, rain, or temperature at a destination, including a follow-up about conditions on a trip already under discussion. It also covers a shopper asking what to wear or pack for a named place and date -- then select it together with outfit-styling, which does the dressing but cannot fetch conditions. This is the only skill that can.",
-    "multi-shop-commerce": "Shopping across the platform's partner shops, which sell electronics, gadgets and small home appliances (headphones, earbuds, speakers, smartwatches, fitness bands, power banks, chargers, keyboards, mice, tablets, robot vacuums, air purifiers, air fryers, coffee machines). Use whenever the shopper wants one of these, asks to compare shops or offers, states a budget in baht, a delivery deadline, or a warranty requirement for such a product; whenever they choose one shop's offer or ask to add it to that shop's cart; whenever they answer whether to continue to checkout for a prepared shop cart (yes or no); and whenever they ask to cancel, change or return a partner-shop cart or order placed in this conversation. This is the only skill that can reach partner shops, their carts, and their checkout. Select it alone.",
+    "multi-shop-commerce": "Shopping across the platform's partner shops, which sell electronics, gadgets and small home appliances (headphones, earbuds, speakers, smartwatches, fitness bands, power banks, chargers, keyboards, mice, tablets, robot vacuums, air purifiers, air fryers, coffee machines). Use whenever the shopper wants one of these, asks to compare shops or offers, states a budget in baht, a delivery deadline, or a warranty requirement for such a product; whenever they choose one shop's offer or ask to add it to that shop's cart; whenever they answer whether to continue to checkout for a prepared shop cart (yes or no); whenever they ask about coupons, discount codes or saved coupons for a partner shop; and whenever they ask to cancel, change or return a partner-shop cart or order placed in this conversation. This is the only skill that can reach partner shops, their carts, and their checkout. Select it alone.",
     "outfit-styling": "Customer-facing fashion styling and style-led fashion selection. Use instead of product-discovery when the shopper asks to build, complete, validate, compare, balance, or refine an outfit, or wants a fashion piece chosen for a style or vibe such as a statement piece. Keep using it throughout that active outfit-building thread and any style-led single-piece thread, including terse item-only follow-ups that rely on the active outfit goal. A cart action on its own -- add, remove, change a size -- is not a styling follow-up. Budget-shopping may accompany it only as a modifier. Dressing for a named place and date needs the conditions there, and this skill cannot fetch them, so select destination-weather alongside it.",
     "product-discovery": "General product search, filter-driven browsing, and category exploration as the primary procedure for non-styling requests. Use for standalone search and browse requests. Do not use it inside an active outfit-building or styling thread, even when the current turn asks for one product type. Do not activate alongside outfit-styling; budget-shopping may accompany it only as a modifier.",
     "store-policy-answers": "Store policy questions about returns, shipping, sizing, payment, price matching, and gift cards. Use when the shopper asks about policies, not products. Not for cancelling or returning a partner-shop cart or order from this conversation."
@@ -56,6 +56,8 @@
   "prepare_shop_cart_tool",
   "complete_shop_checkout_tool",
   "cancel_shop_checkout_tool",
+  "list_saved_coupons_tool",
+  "apply_shop_coupon_tool",
   "get_weather_forecast_tool"
  ],
  "tools": [
@@ -875,6 +877,43 @@
     "description": "Cancel the prepared, unsubmitted cart in this conversation when the\nshopper declines to continue to checkout. No order is placed.",
     "properties": {},
     "title": "cancel_shop_checkout_tool",
+    "type": "object"
+   }
+  },
+  {
+   "description": "List the coupons the shopper has saved on the platform, with the shop\n            each one is for. Use when the shopper asks which coupons or discounts\n            they have. Whether a coupon is valid for a cart is decided by the shop\n            when it is applied.",
+   "handles_validation_error": true,
+   "name": "list_saved_coupons_tool",
+   "response_format": "content",
+   "return_direct": false,
+   "schema": {
+    "description": "List the coupons the shopper has saved on the platform, with the shop\neach one is for. Use when the shopper asks which coupons or discounts\nthey have. Whether a coupon is valid for a cart is decided by the shop\nwhen it is applied.",
+    "properties": {},
+    "title": "list_saved_coupons_tool",
+    "type": "object"
+   }
+  },
+  {
+   "description": "Apply a coupon code to the cart prepared in this conversation. The\n            shop accepts or rejects it and returns the new total; a cart holds one\n            coupon. Use when the shopper gives a code or asks to use one of their\n            saved coupons. Never places an order: after it, show the new total and\n            ask again whether to continue to checkout.",
+   "handles_validation_error": true,
+   "name": "apply_shop_coupon_tool",
+   "response_format": "content",
+   "return_direct": false,
+   "schema": {
+    "description": "Apply a coupon code to the cart prepared in this conversation. The\nshop accepts or rejects it and returns the new total; a cart holds one\ncoupon. Use when the shopper gives a code or asks to use one of their\nsaved coupons. Never places an order: after it, show the new total and\nask again whether to continue to checkout.",
+    "properties": {
+     "code": {
+      "description": "The coupon code to apply to the prepared cart, exactly as the shopper typed it or as listed in their saved coupons, e.g. 'QW500'.",
+      "maxLength": 40,
+      "minLength": 1,
+      "title": "Code",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code"
+    ],
+    "title": "apply_shop_coupon_tool",
     "type": "object"
    }
   },

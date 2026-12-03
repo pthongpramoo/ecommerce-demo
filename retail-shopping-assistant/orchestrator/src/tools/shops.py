@@ -34,6 +34,8 @@ SHOP_TOOL_NAMES = (
     "prepare_shop_cart_tool",
     "complete_shop_checkout_tool",
     "cancel_shop_checkout_tool",
+    "list_saved_coupons_tool",
+    "apply_shop_coupon_tool",
 )
 
 
@@ -54,6 +56,18 @@ def _post(path: str, body: dict[str, Any]) -> tuple[int, dict[str, Any]]:
     except ValueError:
         payload = {"detail": {"code": "BAD_RESPONSE", "message": response.text[:200]}}
     return response.status_code, payload
+
+
+def _get(path: str) -> tuple[int, dict[str, Any]]:
+    try:
+        with httpx.Client(timeout=httpx.Timeout(30.0)) as client:
+            response = client.get(f"{_connector_url()}{path}")
+    except httpx.HTTPError as exc:
+        return 0, {"detail": {"code": "CONNECTOR_UNREACHABLE", "message": type(exc).__name__}}
+    try:
+        return response.status_code, response.json()
+    except ValueError:
+        return response.status_code, {"detail": {"code": "BAD_RESPONSE", "message": response.text[:200]}}
 
 
 def _error_text(status: int, payload: dict[str, Any]) -> str:
@@ -126,6 +140,17 @@ class _PrepareShopCartInput(BaseModel):
     quantity: int = Field(default=1, ge=1, le=5)
 
 
+class _ApplyShopCouponInput(BaseModel):
+    code: str = Field(
+        description=(
+            "The coupon code to apply to the prepared cart, exactly as the shopper "
+            "typed it or as listed in their saved coupons, e.g. 'QW500'."
+        ),
+        min_length=1,
+        max_length=40,
+    )
+
+
 def _offer_line(offer: dict[str, Any]) -> str:
     price = f"฿{offer['price_minor'] / 100:,.0f}"
     warranty = (
@@ -148,12 +173,25 @@ def _checkout_lines(checkout: dict[str, Any]) -> list[str]:
         f"shop status {checkout.get('acp_status')})",
         "Items:",
         *[
-            f"- {li['quantity']} x {li['name']} — {li['total']}"
+            f"- {li['quantity']} x {li['name']} — {li.get('base') or li['total']}"
             for li in checkout.get("line_items") or []
         ],
-        f"Subtotal {checkout.get('subtotal')}, tax {checkout.get('tax')}, "
-        f"shipping {checkout.get('shipping')}, TOTAL {checkout.get('total')}",
     ]
+    coupon = checkout.get("coupon")
+    if coupon:
+        lines.append(
+            f"Coupon {coupon['code']} applied by the shop ({coupon.get('name')}): "
+            f"-{coupon['amount']} (price before coupon {checkout.get('items_base')})"
+        )
+    lines.append(
+        f"Subtotal {checkout.get('subtotal')}, tax {checkout.get('tax')}, "
+        f"shipping {checkout.get('shipping')}, TOTAL {checkout.get('total')}"
+    )
+    for attempt in checkout.get("coupon_attempts") or []:
+        if not attempt.get("applied"):
+            lines.append(
+                f"Coupon {attempt['code']} rejected by the shop: {attempt.get('message')}"
+            )
     if delivery:
         lines.append(
             f"Delivery: {delivery.get('title')} via {delivery.get('carrier')}, "
@@ -165,7 +203,7 @@ def _checkout_lines(checkout: dict[str, Any]) -> list[str]:
 
 
 def build_shop_tools(state: State, identity: RequestIdentity):
-    """The four multi-shop tools for one turn."""
+    """The multi-shop tools for one turn."""
 
     from langchain_core.tools import tool
 
@@ -254,9 +292,13 @@ def build_shop_tools(state: State, identity: RequestIdentity):
             [
                 f"{SHOP_EVIDENCE_PREFIX} — CART PREPARED AT {checkout.get('shop_name', '').upper()} (no order placed)",
                 *_checkout_lines(checkout),
+                "Saved coupons for this shop were tried automatically; the shop "
+                "applied at most one, shown above with its discount."
+                if checkout.get("coupon_attempts")
+                else "The shopper has no saved coupon for this shop.",
                 "APPROVAL REQUIRED: the order has NOT been placed. Tell the shopper the "
-                "shop, item, total, delivery and warranty above and ask whether to "
-                "continue to checkout. Checkout cannot run in this turn.",
+                "shop, item, any coupon discount, total, delivery and warranty above and "
+                "ask whether to continue to checkout. Checkout cannot run in this turn.",
             ]
         )
 
@@ -303,9 +345,70 @@ def build_shop_tools(state: State, identity: RequestIdentity):
             ]
         )
 
+    @tool(return_direct=False)
+    def list_saved_coupons_tool() -> str:
+        """List the coupons the shopper has saved on the platform, with the shop
+        each one is for. Use when the shopper asks which coupons or discounts
+        they have. Whether a coupon is valid for a cart is decided by the shop
+        when it is applied.
+        """
+
+        status, payload = _get("/coupons")
+        if status != 200:
+            return _error_text(status, payload)
+        coupons = payload.get("coupons") or []
+        if not coupons:
+            return f"{SHOP_EVIDENCE_PREFIX} — SAVED COUPONS: the shopper has none."
+        return "\n".join(
+            [
+                f"{SHOP_EVIDENCE_PREFIX} — SAVED COUPONS (the shop decides validity when applied)",
+                *[
+                    f"- {c['code']} for {c.get('shop_name')}: {c.get('label')} "
+                    f"(Thai card text: {c.get('label_th')})"
+                    for c in coupons
+                ],
+            ]
+        )
+
+    @tool(args_schema=_ApplyShopCouponInput, return_direct=False)
+    def apply_shop_coupon_tool(code: str) -> str:
+        """Apply a coupon code to the cart prepared in this conversation. The
+        shop accepts or rejects it and returns the new total; a cart holds one
+        coupon. Use when the shopper gives a code or asks to use one of their
+        saved coupons. Never places an order: after it, show the new total and
+        ask again whether to continue to checkout.
+        """
+
+        status, payload = _post("/checkouts/current/coupon", {**ids, "code": code})
+        if status != 200:
+            return _error_text(status, payload)
+        checkout = payload["checkout"]
+        result = payload.get("result") or {}
+        if result.get("applied"):
+            head = (
+                f"{SHOP_EVIDENCE_PREFIX} — COUPON {result.get('code')} APPLIED BY "
+                f"{checkout.get('shop_name', '').upper()}: -{result.get('amount')} (no order placed)"
+            )
+        else:
+            head = (
+                f"{SHOP_EVIDENCE_PREFIX} — COUPON {result.get('code')} REJECTED BY "
+                f"{checkout.get('shop_name', '').upper()}: {result.get('message')} "
+                "(the cart is unchanged; no order placed)"
+            )
+        return "\n".join(
+            [
+                head,
+                *_checkout_lines(checkout),
+                "APPROVAL REQUIRED: tell the shopper the result and the cart total above "
+                "and ask whether to continue to checkout. Checkout cannot run in this turn.",
+            ]
+        )
+
     return (
         search_shop_offers_tool,
         prepare_shop_cart_tool,
         complete_shop_checkout_tool,
         cancel_shop_checkout_tool,
+        list_saved_coupons_tool,
+        apply_shop_coupon_tool,
     )

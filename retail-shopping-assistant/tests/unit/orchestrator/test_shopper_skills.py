@@ -101,6 +101,8 @@ EXPECTED_SKILL_POLICY = {
             "prepare_shop_cart_tool",
             "complete_shop_checkout_tool",
             "cancel_shop_checkout_tool",
+            "list_saved_coupons_tool",
+            "apply_shop_coupon_tool",
         ],
     },
 }

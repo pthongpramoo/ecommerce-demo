@@ -35,6 +35,8 @@ where these calls sit inside it; [Skills](SKILLS.md) covers who grants what.
 | `prepare_shop_cart_tool` | `mutating_partner_cart` | Selected shop's ACP checkout session via the commerce connector | Registered |
 | `complete_shop_checkout_tool` | `mutating_partner_checkout` | Selected shop's PSP + ACP complete; the connector refuses it in the turn that prepared the cart | Registered |
 | `cancel_shop_checkout_tool` | `mutating_partner_cart` | Selected shop's ACP cancel via the commerce connector | Registered |
+| `list_saved_coupons_tool` | `read_only_partner_shops` | The demo shopper's saved coupons held by the commerce connector | Registered |
+| `apply_shop_coupon_tool` | `mutating_partner_cart` | Selected shop's ACP discount extension (`discounts.codes`) via the commerce connector; restarts the approval | Registered |
 
 ## Risk classes
 
@@ -68,7 +70,7 @@ policy, so an ungranted call fails before its handler.
 | `budget-shopping` | None (`tools_granted: []`) |
 | `store-policy-answers` | `get_store_policy_tool` |
 | `destination-weather` | `get_weather_forecast_tool` |
-| `multi-shop-commerce` | `search_shop_offers_tool`, `prepare_shop_cart_tool`, `complete_shop_checkout_tool`, `cancel_shop_checkout_tool` |
+| `multi-shop-commerce` | `search_shop_offers_tool`, `prepare_shop_cart_tool`, `complete_shop_checkout_tool`, `cancel_shop_checkout_tool`, `list_saved_coupons_tool`, `apply_shop_coupon_tool` |
 
 A multi-intent turn selects every skill it needs in the one activation step.
 "Find shoes and a bag for this outfit under $120 and add the shoes" is outfit

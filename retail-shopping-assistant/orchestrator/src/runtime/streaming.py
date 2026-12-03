@@ -41,6 +41,8 @@ _TOOL_PROGRESS_LABELS = {
     "prepare_shop_cart_tool": "Preparing the shop's cart",
     "complete_shop_checkout_tool": "Placing your approved order",
     "cancel_shop_checkout_tool": "Cancelling the unsubmitted checkout",
+    "list_saved_coupons_tool": "Checking your saved coupons",
+    "apply_shop_coupon_tool": "Applying your coupon at the shop",
 }
 WRITING_REPLY_LABEL = "Writing your reply"
 CHECKING_MESSAGE_LABEL = "Checking your message"

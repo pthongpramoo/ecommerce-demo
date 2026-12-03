@@ -17,7 +17,7 @@
 
 import json
 import uuid
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from typing import Any, cast
 
 from sqlmodel import Session
@@ -63,9 +63,12 @@ from src.merchant.services.promotion import (
 from src.merchant.shop_profile import (
     generate_profile_fulfillment_options,
     get_shop_profile,
+    profile_product,
     promotions_enabled,
+    shop_coupons,
     shop_currency,
     shop_tax_rate,
+    shop_today,
     shop_url,
 )
 
@@ -243,6 +246,183 @@ def _build_automatic_applied_discounts(
     return applied
 
 
+def _format_minor(amount_minor: int) -> str:
+    """'฿5,000' for a THB shop, '5,000.00 USD' style otherwise."""
+
+    currency = shop_currency()
+    if currency == "thb":
+        baht = amount_minor / 100
+        return f"฿{baht:,.0f}" if amount_minor % 100 == 0 else f"฿{baht:,.2f}"
+    return f"{amount_minor / 100:,.2f} {currency.upper()}"
+
+
+def _apply_profile_coupons(
+    line_items: list[dict[str, Any]],
+    products_by_id: dict[str, Product],
+    codes: list[str],
+    coupons: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], dict[str, Any], list[dict[str, Any]]]:
+    """Apply a shop profile's own coupons: at most one coupon per order.
+
+    The shop decides: an unknown, expired, ineligible or below-minimum code is
+    rejected with its reason, in the ACP discount extension's shape.
+    """
+
+    by_code = {str(c["code"]).strip().upper(): c for c in coupons}
+    today = shop_today()
+
+    for line_item in line_items:
+        promotion_discount = int(
+            line_item.get("promotion_discount", line_item.get("discount", 0))
+        )
+        line_item["promotion_discount"] = promotion_discount
+        line_item["coupon_discount"] = 0
+        line_item["discount"] = promotion_discount
+        _recompute_line_item_totals(line_item)
+
+    applied: list[AppliedDiscount] = _build_automatic_applied_discounts(line_items)
+    rejected: list[RejectedDiscount] = []
+    warnings: list[dict[str, Any]] = []
+    coupon_applied = False
+
+    def reject(index: int, code: str, reason: str, message: str) -> None:
+        rejected.append(RejectedDiscount(code=code, reason=reason, message=message))
+        warnings.append(
+            {
+                "type": MessageTypeEnum.WARNING.value,
+                "code": reason,
+                "param": f"$.discounts.codes[{index}]",
+                "content_type": ContentTypeEnum.PLAIN.value,
+                "content": message,
+            }
+        )
+
+    for index, code in enumerate(codes):
+        coupon = by_code.get(code)
+        if coupon is None:
+            reject(
+                index,
+                code,
+                "discount_code_invalid",
+                f"Code '{code}' is not recognized.",
+            )
+            continue
+        if coupon_applied:
+            reject(
+                index,
+                code,
+                "discount_code_combination_disallowed",
+                f"Code '{code}' was not applied: only one coupon per order.",
+            )
+            continue
+        expires = coupon.get("expires")
+        if expires and today > date.fromisoformat(str(expires)):
+            reject(
+                index,
+                code,
+                "discount_code_expired",
+                f"Code '{code}' expired on {expires}.",
+            )
+            continue
+
+        types = {str(t).lower() for t in coupon.get("product_types") or []}
+        eligible: list[tuple[int, dict[str, Any]]] = []
+        for line_index, line_item in enumerate(line_items):
+            product = profile_product(str(line_item["item"]["id"])) or {}
+            if not types or str(product.get("product_type", "")).lower() in types:
+                eligible.append((line_index, line_item))
+        if not eligible:
+            reject(
+                index,
+                code,
+                "discount_code_not_applicable",
+                f"Code '{code}' does not apply to the items in this cart.",
+            )
+            continue
+
+        eligible_subtotal = sum(
+            max(0, int(li["base_amount"]) - int(li["promotion_discount"]))
+            for _, li in eligible
+        )
+        minimum = int(coupon.get("min_subtotal_minor", 0))
+        if eligible_subtotal < minimum:
+            reject(
+                index,
+                code,
+                "discount_code_minimum_not_met",
+                f"Code '{code}' needs a subtotal of at least {_format_minor(minimum)}.",
+            )
+            continue
+
+        if coupon.get("percent_off") is not None:
+            wanted = int(eligible_subtotal * float(coupon["percent_off"]) / 100)
+            wanted -= wanted % 100  # whole currency units
+        else:
+            wanted = min(int(coupon.get("amount_off_minor", 0)), eligible_subtotal)
+
+        remaining = wanted
+        allocations: list[Allocation] = []
+        for line_index, line_item in eligible:
+            if remaining <= 0:
+                break
+            product = products_by_id.get(str(line_item["item"]["id"]))
+            base = int(line_item["base_amount"])
+            promotion_discount = int(line_item["promotion_discount"])
+            margin = product.min_margin if product is not None else 0.0
+            budget = max(0, base - int(base * margin) - promotion_discount)
+            share = min(remaining, budget, max(0, base - promotion_discount))
+            if share <= 0:
+                continue
+            line_item["coupon_discount"] = share
+            line_item["discount"] = promotion_discount + share
+            _recompute_line_item_totals(line_item)
+            allocations.append(
+                Allocation(path=f"$.line_items[{line_index}]", amount=share)
+            )
+            remaining -= share
+
+        amount = wanted - remaining
+        if amount <= 0:
+            reject(
+                index,
+                code,
+                "discount_code_combination_disallowed",
+                f"Code '{code}' could not be applied because pricing constraints were not met.",
+            )
+            continue
+
+        applied.append(
+            AppliedDiscount(
+                id=f"applied_coupon_{code.lower()}",
+                code=code,
+                coupon=Coupon(
+                    id=f"coupon_{code.lower()}",
+                    name=str(coupon.get("name", code)),
+                    percent_off=(
+                        float(coupon["percent_off"])
+                        if coupon.get("percent_off") is not None
+                        else None
+                    ),
+                    amount_off=(
+                        int(coupon["amount_off_minor"])
+                        if coupon.get("amount_off_minor") is not None
+                        else None
+                    ),
+                    currency=shop_currency(),
+                ),
+                amount=amount,
+                automatic=False,
+                method="across",
+                priority=100,
+                allocations=allocations,
+            )
+        )
+        coupon_applied = True
+
+    payload = DiscountsResponse(codes=codes, applied=applied, rejected=rejected)
+    return line_items, payload.model_dump(), warnings
+
+
 def apply_discount_codes(
     line_items: list[dict[str, Any]],
     products_by_id: dict[str, Product],
@@ -254,6 +434,12 @@ def apply_discount_codes(
     compatibility with the ACP discount extension response shape.
     """
     normalized_codes = _normalize_discount_codes(submitted_codes)
+
+    profile_coupons = shop_coupons()
+    if profile_coupons is not None:
+        return _apply_profile_coupons(
+            line_items, products_by_id, normalized_codes, profile_coupons
+        )
 
     # Reset coupon discount before re-applying submitted codes.
     for line_item in line_items:

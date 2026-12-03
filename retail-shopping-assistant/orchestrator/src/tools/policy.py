@@ -145,6 +145,16 @@ SHOPPING_TOOL_POLICIES: Mapping[str, ToolPolicy] = MappingProxyType(
             allowed_skills_any_of=frozenset({"multi-shop-commerce"}),
             risk="mutating",
         ),
+        "list_saved_coupons_tool": ToolPolicy(
+            allowed_skills_any_of=frozenset({"multi-shop-commerce"}),
+            risk="read",
+        ),
+        # Changes the cart's total at the shop. The connector restarts the
+        # approval, so checkout can only follow in a later turn.
+        "apply_shop_coupon_tool": ToolPolicy(
+            allowed_skills_any_of=frozenset({"multi-shop-commerce"}),
+            risk="mutating",
+        ),
     }
 )
 

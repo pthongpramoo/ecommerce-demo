@@ -79,6 +79,21 @@ def promotions_enabled() -> bool:
     return bool(profile.get("promotions_enabled", False))
 
 
+def shop_coupons() -> list[dict[str, Any]] | None:
+    """The shop's own coupon codes, or None for the stock demo (SAVE10 only).
+
+    Each coupon: ``code``, ``name``, either ``amount_off_minor`` or
+    ``percent_off``, and optionally ``min_subtotal_minor``, ``product_types``
+    (the coupon applies only to those products) and ``expires`` (ISO date, the
+    last valid day).
+    """
+
+    profile = get_shop_profile()
+    if profile is None:
+        return None
+    return list(profile.get("coupons", []))
+
+
 def shop_today() -> date:
     """Today's date for delivery estimates; ``DEMO_TODAY`` pins it."""
 

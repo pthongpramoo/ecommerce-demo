@@ -72,8 +72,10 @@ SKILL_TOOL_GRANTS = {
     "destination-weather": frozenset({"get_weather_forecast_tool"}),
     "multi-shop-commerce": frozenset(
         {
+            "apply_shop_coupon_tool",
             "cancel_shop_checkout_tool",
             "complete_shop_checkout_tool",
+            "list_saved_coupons_tool",
             "prepare_shop_cart_tool",
             "search_shop_offers_tool",
         }

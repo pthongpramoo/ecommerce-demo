@@ -140,8 +140,9 @@ Type each line as its own message and wait for the reply.
 | # | Type | What you should see |
 |---|---|---|
 | 1 | Click the first suggested prompt (headphones), or type: *หาหูฟังไร้สายตัดเสียงรบกวนสำหรับเดินทาง งบไม่เกิน ฿10,000 ส่งถึงภายในวันศุกร์ และต้องมีประกันศูนย์ไทย เปรียบเทียบหลายร้าน* | Two offers qualify: **Shop A** AeroSound Q5 ฿8,990, arrives Thu 10 Dec, 12-month local warranty; **Shop B** QuietWave 2 ฿9,490, arrives Fri 11 Dec, 24-month local warranty. The panel lists 8 ruled-out offers with the reason for each. |
-| 2 | *เลือกร้าน B แล้วใส่ตะกร้าให้หน่อย* | A cart at Shop B: ฿9,490, Friday delivery, 24-month warranty. The assistant says nothing is ordered yet and asks whether to continue. Panel: **รอผู้ซื้อยืนยัน** (awaiting approval). |
-| 3 | *ใช่ ดำเนินการต่อ* | Payment and checkout at Shop B; an order ID; the panel shows **คำสั่งซื้อ order_… ยืนยันแล้ว (เดโม)**. |
+| 2 | *เลือกร้าน B แล้วใส่ตะกร้าให้หน่อย* | A cart at Shop B. The shopper's saved coupon **QW500** is applied by the shop: ฿9,490 − ฿500 = **฿8,990**, Friday delivery, 24-month warranty. The assistant says nothing is ordered yet and asks whether to continue. Panel: **รอผู้ซื้อยืนยัน** (awaiting approval) and the coupon line in the cart. |
+| 2b (optional) | *ใช้โค้ด BLACKFRIDAY ได้ไหม*, then *มีคูปองอะไรบ้าง* | Shop B rejects the code (the cart keeps QW500 at ฿8,990); then the five saved coupons are listed. |
+| 3 | *ใช่ ดำเนินการต่อ* | Payment of ฿8,990 and checkout at Shop B; an order ID; the panel shows **คำสั่งซื้อ order_… ยืนยันแล้ว (เดโม)**. |
 | 3 (alt) | *ไม่* | The cart is cancelled at Shop B; no order, no charge. |
 
 The same works in English: *"Find me wireless noise-cancelling headphones for
@@ -157,6 +158,12 @@ coffee machines. For example:
 - *"I need a power bank that can charge my laptop, under 3,000 baht."*
 - *"Which shop has the cheapest air fryer that arrives this week?"*
 - *"Compare smartwatches for running with GPS, budget 10,000 baht, local warranty."*
+
+**Coupons:** the demo shopper has five saved coupons, one per shop plus an
+expired one at Shop A (AERO300, BLACKFRIDAY, QW500, CSAVE100, HOME10). When a
+cart is prepared, the shop applies the best saved coupon for it; the shopper
+can also give a code. Each shop decides whether a code is valid, using the ACP
+discount extension. See the runbook's Coupons section.
 
 **The approval gate:** the assistant can never buy on its own. The commerce
 connector only completes a checkout in a later message than the one that

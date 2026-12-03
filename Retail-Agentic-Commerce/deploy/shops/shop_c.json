@@ -5,6 +5,15 @@
   "currency": "thb",
   "tax_rate": 0.0,
   "promotions_enabled": false,
+  "coupons": [
+    {
+      "code": "CSAVE100",
+      "name": "฿100 off orders from ฿1,000",
+      "amount_off_minor": 10000,
+      "min_subtotal_minor": 100000,
+      "expires": "2026-12-31"
+    }
+  ],
   "shop_url": "https://shop-c.demo.example",
   "shipping": {
     "id": "shipping_standard",

@@ -41,6 +41,8 @@ def test_policy_covers_all_registered_shopping_tools() -> None:
         "prepare_shop_cart_tool",
         "complete_shop_checkout_tool",
         "cancel_shop_checkout_tool",
+        "list_saved_coupons_tool",
+        "apply_shop_coupon_tool",
         "check_product_availability_tool",
         "get_cart_tool",
         "get_product_details_tool",
@@ -63,6 +65,7 @@ def test_policy_covers_all_registered_shopping_tools() -> None:
         "prepare_shop_cart_tool",
         "complete_shop_checkout_tool",
         "cancel_shop_checkout_tool",
+        "apply_shop_coupon_tool",
     }
     resolver = SHOPPING_TOOL_POLICIES["resolve_conversation_products_tool"]
     assert resolver.risk == "read"

@@ -5,6 +5,20 @@
   "currency": "thb",
   "tax_rate": 0.0,
   "promotions_enabled": false,
+  "coupons": [
+    {
+      "code": "QW500",
+      "name": "฿500 off headphones and earbuds from ฿8,000",
+      "amount_off_minor": 50000,
+      "min_subtotal_minor": 800000,
+      "product_types": [
+        "over-ear headphones",
+        "on-ear headphones",
+        "true wireless earbuds"
+      ],
+      "expires": "2026-12-31"
+    }
+  ],
   "shop_url": "https://shop-b.demo.example",
   "shipping": {
     "id": "shipping_standard",

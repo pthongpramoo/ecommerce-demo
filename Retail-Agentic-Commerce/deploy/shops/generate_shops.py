@@ -97,6 +97,58 @@ SHOPS = {
 }
 
 
+# Each shop's own coupon codes. The shop validates every code (unknown,
+# expired, wrong product, below the minimum) and prices the discount; the
+# platform only keeps the shopper's saved codes. One coupon per order.
+AUDIO = ["over-ear headphones", "on-ear headphones", "true wireless earbuds"]
+HOME = ["robot vacuum", "air purifier", "air fryer", "coffee machine"]
+COUPONS = {
+    "shop_a": [
+        {
+            "code": "AERO300",
+            "name": "฿300 off orders from ฿5,000",
+            "amount_off_minor": 30000,
+            "min_subtotal_minor": 500000,
+            "expires": "2026-12-31",
+        },
+        {
+            "code": "BLACKFRIDAY",
+            "name": "15% off everything (Black Friday)",
+            "percent_off": 15,
+            "expires": "2026-11-30",
+        },
+    ],
+    "shop_b": [
+        {
+            "code": "QW500",
+            "name": "฿500 off headphones and earbuds from ฿8,000",
+            "amount_off_minor": 50000,
+            "min_subtotal_minor": 800000,
+            "product_types": AUDIO,
+            "expires": "2026-12-31",
+        },
+    ],
+    "shop_c": [
+        {
+            "code": "CSAVE100",
+            "name": "฿100 off orders from ฿1,000",
+            "amount_off_minor": 10000,
+            "min_subtotal_minor": 100000,
+            "expires": "2026-12-31",
+        },
+    ],
+    "shop_d": [
+        {
+            "code": "HOME10",
+            "name": "10% off home appliances",
+            "percent_off": 10,
+            "product_types": HOME,
+            "expires": "2026-12-31",
+        },
+    ],
+}
+
+
 def local(months: int, provider: str) -> dict:
     years = {12: "1-year", 24: "2-year", 36: "3-year", 6: "6-month"}.get(
         months, f"{months}-month"
@@ -1250,6 +1302,7 @@ def build_profile(shop_id: str) -> dict:
         "currency": "thb",
         "tax_rate": 0.0,
         "promotions_enabled": False,
+        "coupons": COUPONS[shop_id],
         "shop_url": meta["url"],
         "shipping": {
             "id": "shipping_standard",

@@ -20,6 +20,8 @@ const PROGRESS_TH: Record<string, string> = {
   "Preparing the shop's cart": "กำลังเตรียมตะกร้าที่ร้านค้า",
   "Placing your approved order": "กำลังสั่งซื้อตามที่คุณยืนยัน",
   "Cancelling the unsubmitted checkout": "กำลังยกเลิกการชำระเงินที่ยังไม่ได้ส่ง",
+  "Checking your saved coupons": "กำลังตรวจสอบคูปองที่คุณบันทึกไว้",
+  "Applying your coupon at the shop": "กำลังใช้คูปองที่ร้านค้า",
   "Writing your reply": "กำลังเขียนคำตอบ",
   "Searching the catalog": "กำลังค้นหาสินค้า",
   "Checking product details": "กำลังตรวจสอบรายละเอียดสินค้า",

@@ -307,6 +307,16 @@
   margin-top: 4px !important;
 }
 
+.commerce-cart__coupon {
+  color: #4f7d00;
+  font-weight: 600;
+  margin-top: 4px !important;
+}
+
+.commerce-cart__coupon-rejected {
+  color: var(--danger);
+}
+
 .commerce-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.68rem;

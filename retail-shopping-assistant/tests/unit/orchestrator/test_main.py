@@ -2737,6 +2737,8 @@ class TestDeepAgentsRuntimeRefs:
             "prepare_shop_cart_tool",
             "complete_shop_checkout_tool",
             "cancel_shop_checkout_tool",
+            "list_saved_coupons_tool",
+            "apply_shop_coupon_tool",
         }
         activation_schema = tools_by_name[
             "activate_shopper_skills_tool"
@@ -3273,6 +3275,8 @@ class TestDeepAgentsRuntimeRefs:
             "prepare_shop_cart_tool",
             "complete_shop_checkout_tool",
             "cancel_shop_checkout_tool",
+            "list_saved_coupons_tool",
+            "apply_shop_coupon_tool",
         }
         assert "| `load_customer_persona_tool` |" in registry
         assert "| `load_customer_persona_tool` | Planned" in registry

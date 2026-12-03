@@ -5,6 +5,20 @@
   "currency": "thb",
   "tax_rate": 0.0,
   "promotions_enabled": false,
+  "coupons": [
+    {
+      "code": "HOME10",
+      "name": "10% off home appliances",
+      "percent_off": 10,
+      "product_types": [
+        "robot vacuum",
+        "air purifier",
+        "air fryer",
+        "coffee machine"
+      ],
+      "expires": "2026-12-31"
+    }
+  ],
   "shop_url": "https://shop-d.demo.example",
   "shipping": {
     "id": "shipping_standard",

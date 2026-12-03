@@ -1,6 +1,6 @@
 ---
 name: multi-shop-commerce
-description: Shopping across the platform's partner shops, which sell electronics, gadgets and small home appliances (headphones, earbuds, speakers, smartwatches, fitness bands, power banks, chargers, keyboards, mice, tablets, robot vacuums, air purifiers, air fryers, coffee machines). Use whenever the shopper wants one of these, asks to compare shops or offers, states a budget in baht, a delivery deadline, or a warranty requirement for such a product; whenever they choose one shop's offer or ask to add it to that shop's cart; whenever they answer whether to continue to checkout for a prepared shop cart (yes or no); and whenever they ask to cancel, change or return a partner-shop cart or order placed in this conversation. This is the only skill that can reach partner shops, their carts, and their checkout. Select it alone.
+description: Shopping across the platform's partner shops, which sell electronics, gadgets and small home appliances (headphones, earbuds, speakers, smartwatches, fitness bands, power banks, chargers, keyboards, mice, tablets, robot vacuums, air purifiers, air fryers, coffee machines). Use whenever the shopper wants one of these, asks to compare shops or offers, states a budget in baht, a delivery deadline, or a warranty requirement for such a product; whenever they choose one shop's offer or ask to add it to that shop's cart; whenever they answer whether to continue to checkout for a prepared shop cart (yes or no); whenever they ask about coupons, discount codes or saved coupons for a partner shop; and whenever they ask to cancel, change or return a partner-shop cart or order placed in this conversation. This is the only skill that can reach partner shops, their carts, and their checkout. Select it alone.
 response_guidance: Offers, totals, delivery dates and warranties come only from what the partner shops returned this turn. No order exists until a checkout result confirms one.
 role: standalone
 tools_granted:
@@ -8,6 +8,8 @@ tools_granted:
   - prepare_shop_cart_tool
   - complete_shop_checkout_tool
   - cancel_shop_checkout_tool
+  - list_saved_coupons_tool
+  - apply_shop_coupon_tool
 ---
 
 # Shopping Across Partner Shops
@@ -55,6 +57,31 @@ Prepare that shop's cart, naming the shop (and the product only when that shop
 had more than one qualifying offer). The shop's response is the authoritative
 cart. Report what is in it, the shop's total, delivery and warranty, then ask
 exactly one question: whether they would like to continue to checkout.
+
+The shopper's saved coupons for that shop are tried when the cart is prepared,
+and the shop keeps the one that saves most. If the cart shows a coupon, say
+which one and how much it took off, and give the price before and the total
+after it. If the shop rejected a saved coupon, say so in one short clause with
+the shop's reason ("BLACKFRIDAY has expired").
+
+## Coupons
+
+- "Which coupons do I have?", "มีคูปองอะไรบ้าง": list the saved coupons.
+- The shopper gives a code or asks to use a saved coupon, with a cart open:
+  apply it, even when another coupon is already on the cart. Never decide
+  yourself that a code will not work: only the shop knows. The shop accepts it
+  (it then replaces the current coupon) and returns the new total, or rejects
+  it with a reason and the cart keeps what it had. Report the shop's answer and
+  the total, then ask again whether to continue to checkout.
+- "Is there a discount?", "มีส่วนลดไหม" with a cart open: the cart already
+  shows any saved coupon the shop accepted. Say what is applied (or that none
+  of their saved coupons fits this shop's cart) and that they can give a code.
+- No cart yet: coupons are applied when the cart is prepared; you can list the
+  saved ones. Never apply a coupon to an order that has already been placed.
+
+Applying a coupon changes the total, so the shopper must see the new total
+before checkout: never check out in the same turn as a coupon change. Never
+promise a discount the shop has not applied, and never compute one yourself.
 
 Preparing a cart is not buying. In this turn, never say the order is placed,
 confirmed or on its way, and never try to check out: the platform refuses

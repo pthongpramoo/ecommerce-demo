@@ -38,8 +38,10 @@ interface CheckoutView {
   shop_name?: string;
   acp_session_id?: string;
   acp_status?: string;
-  line_items?: { name: string; quantity: number; total: string }[];
+  line_items?: { name: string; quantity: number; total: string; base?: string }[];
   total?: string;
+  coupon?: { code: string; name?: string; amount: string } | null;
+  coupon_attempts?: { code: string; applied: boolean; reason_th?: string }[];
   delivery?: { title?: string; carrier?: string; arrives?: string } | null;
   warranty?: string | null;
   warranty_th?: string | null;
@@ -100,6 +102,8 @@ const t = {
   cancelled: "ยกเลิกแล้ว: ไม่มีคำสั่งซื้อ",
   awaiting: "รอผู้ซื้อยืนยัน",
   total: "ยอดรวม",
+  coupon: (code: string) => `คูปอง ${code}`,
+  couponRejected: (code: string, why: string) => `คูปอง ${code}: ${why}`,
   protocol: "การเรียกโปรโตคอล",
 };
 
@@ -257,9 +261,15 @@ const CommercePanel: React.FC<{ conversationId: string }> = ({ conversationId })
                   <span>
                     {line.quantity} × {line.name}
                   </span>
-                  <span>{line.total}</span>
+                  <span>{line.base || line.total}</span>
                 </p>
               ))}
+              {view.checkout.coupon && (
+                <p className="commerce-cart__line commerce-cart__coupon">
+                  <span>{t.coupon(view.checkout.coupon.code)}</span>
+                  <span>−{view.checkout.coupon.amount}</span>
+                </p>
+              )}
               <p className="commerce-cart__total">
                 <span>{t.total}</span>
                 <strong>{view.checkout.total}</strong>
@@ -275,6 +285,13 @@ const CommercePanel: React.FC<{ conversationId: string }> = ({ conversationId })
                   {view.checkout.warranty_th || view.checkout.warranty}
                 </p>
               )}
+              {(view.checkout.coupon_attempts || [])
+                .filter((attempt) => !attempt.applied)
+                .map((attempt, index) => (
+                  <p key={`${attempt.code}-${index}`} className="commerce-cart__meta commerce-cart__coupon-rejected">
+                    {t.couponRejected(attempt.code, attempt.reason_th ?? "")}
+                  </p>
+                ))}
               {view.checkout.acp_session_id && (
                 <p className="commerce-cart__meta commerce-mono">
                   ACP session {view.checkout.acp_session_id} · {view.checkout.acp_status}

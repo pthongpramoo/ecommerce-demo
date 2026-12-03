@@ -73,7 +73,7 @@ def _expand(value: Any) -> str:
     return os.path.expandvars(str(value)) if value is not None else ""
 
 
-def load_config() -> tuple[list[ShopConfig], dict[str, Any]]:
+def load_config() -> tuple[list[ShopConfig], dict[str, Any], list[dict[str, Any]]]:
     raw = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
     shops = [
         ShopConfig(
@@ -86,10 +86,10 @@ def load_config() -> tuple[list[ShopConfig], dict[str, Any]]:
         )
         for s in raw["shops"]
     ]
-    return shops, raw.get("demo_buyer") or {}
+    return shops, raw.get("demo_buyer") or {}, list(raw.get("saved_coupons") or [])
 
 
-SHOPS, DEMO_BUYER = load_config()
+SHOPS, DEMO_BUYER, SAVED_COUPONS = load_config()
 SHOPS_BY_ID = {shop.shop_id: shop for shop in SHOPS}
 
 
@@ -119,6 +119,8 @@ class Checkout:
     status: str = "open"
     summary: dict[str, Any] = field(default_factory=dict)
     order: dict[str, Any] | None = None
+    #: Every coupon tried on this cart and the shop's answer, newest last.
+    coupon_attempts: list[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass
@@ -489,9 +491,14 @@ def _session_summary(shop: ShopConfig, session: dict[str, Any]) -> dict[str, Any
                 "product_id": (li.get("item") or {}).get("id"),
                 "quantity": (li.get("item") or {}).get("quantity"),
                 "total": money(int(li.get("total", 0)), currency),
+                "base": money(int(li.get("base_amount", li.get("total", 0))), currency),
             }
             for li in session.get("line_items") or []
         ],
+        "items_base": money(totals.get("items_base_amount", 0), currency),
+        "discount": money(totals.get("items_discount", 0), currency),
+        "discount_minor": totals.get("items_discount", 0),
+        "coupon": _applied_coupon(session, currency),
         "subtotal": money(totals.get("subtotal", 0), currency),
         "tax": money(totals.get("tax", 0), currency),
         "shipping": money(totals.get("fulfillment", 0), currency),
@@ -508,6 +515,93 @@ def _session_summary(shop: ShopConfig, session: dict[str, Any]) -> dict[str, Any
             else None
         ),
     }
+
+
+#: Why a shop refused a coupon, as the shopper reads it in Thai.
+COUPON_REASONS_TH = {
+    "discount_code_invalid": "ร้านไม่รู้จักโค้ดนี้",
+    "discount_code_expired": "คูปองหมดอายุแล้ว",
+    "discount_code_not_applicable": "ใช้กับสินค้าในตะกร้านี้ไม่ได้",
+    "discount_code_minimum_not_met": "ยอดซื้อยังไม่ถึงขั้นต่ำ",
+    "discount_code_combination_disallowed": "ใช้ได้ครั้งละหนึ่งคูปอง",
+}
+
+
+def _applied_coupon(session: dict[str, Any], currency: str) -> dict[str, Any] | None:
+    for applied in (session.get("discounts") or {}).get("applied") or []:
+        if applied.get("code"):
+            return {
+                "code": applied["code"],
+                "name": (applied.get("coupon") or {}).get("name"),
+                "amount": money(int(applied.get("amount", 0)), currency),
+                "amount_minor": int(applied.get("amount", 0)),
+            }
+    return None
+
+
+def _coupon_answer(session: dict[str, Any], code: str) -> dict[str, Any]:
+    """The shop's answer for one submitted code: applied with its amount, or rejected with why."""
+
+    currency = str(session.get("currency", "thb")).upper()
+    discounts = session.get("discounts") or {}
+    for applied in discounts.get("applied") or []:
+        if applied.get("code") == code:
+            amount = int(applied.get("amount", 0))
+            return {"code": code, "applied": True, "amount": money(amount, currency), "amount_minor": amount}
+    for rejected in discounts.get("rejected") or []:
+        if rejected.get("code") == code:
+            reason = str(rejected.get("reason", ""))
+            return {
+                "code": code,
+                "applied": False,
+                "reason": reason,
+                "message": rejected.get("message"),
+                "reason_th": COUPON_REASONS_TH.get(reason, "ร้านไม่รับคูปองนี้"),
+            }
+    return {"code": code, "applied": False, "reason": "no_answer", "message": "The shop did not answer for this code.", "reason_th": "ร้านไม่ได้ตอบกลับเรื่องคูปองนี้"}
+
+
+def _saved_coupon(code: str) -> dict[str, Any] | None:
+    return next((c for c in SAVED_COUPONS if str(c["code"]).upper() == code.upper()), None)
+
+
+async def _submit_codes(cid: str, shop: ShopConfig, session_id: str, codes: list[str], label: str) -> dict[str, Any] | None:
+    """Set the cart's coupon codes at the shop (ACP discount extension); the updated session, or None."""
+
+    response = await shop_call(
+        cid, shop, "POST", f"/checkout_sessions/{session_id}",
+        json_body={"discounts": {"codes": codes}}, label=label,
+    )
+    return response.json() if response.status_code < 300 else None
+
+
+async def _apply_best_saved_coupon(cid: str, shop: ShopConfig, checkout: Checkout, session: dict[str, Any]) -> dict[str, Any]:
+    """Try each of the shopper's saved coupons for this shop and keep the one that saves most."""
+
+    saved = [str(c["code"]).upper() for c in SAVED_COUPONS if c.get("shop_id") == shop.shop_id]
+    if not saved:
+        return session
+    best: tuple[int, str, dict[str, Any]] | None = None
+    last: str | None = None
+    for code in saved:
+        updated = await _submit_codes(cid, shop, checkout.session_id, [code], f"ACP try saved coupon {code}")
+        if updated is None:
+            continue
+        last = code
+        answer = _coupon_answer(updated, code)
+        answer["source"] = "saved"
+        checkout.coupon_attempts.append(answer)
+        if answer["applied"] and (best is None or answer["amount_minor"] > best[0]):
+            best = (answer["amount_minor"], code, updated)
+    if best is None:
+        if last is not None:
+            cleared = await _submit_codes(cid, shop, checkout.session_id, [], "ACP remove rejected coupons")
+            return cleared or session
+        return session
+    if best[1] != last:
+        kept = await _submit_codes(cid, shop, checkout.session_id, [best[1]], f"ACP apply saved coupon {best[1]}")
+        return kept or best[2]
+    return best[2]
 
 
 def _checkout_view(checkout: Checkout, offer: dict[str, Any] | None) -> dict[str, Any]:
@@ -529,6 +623,7 @@ def _checkout_view(checkout: Checkout, offer: dict[str, Any] | None) -> dict[str
             else None
         ),
         **checkout.summary,
+        "coupon_attempts": checkout.coupon_attempts,
         "order": checkout.order,
     }
 
@@ -624,8 +719,9 @@ async def prepare_cart(req: CartRequest) -> dict[str, Any]:
         session_id=session["id"],
         offer_ref=offer["offer_ref"],
         prepared_in_request=req.request_id,
-        summary=_session_summary(shop, session),
     )
+    session = await _apply_best_saved_coupon(cid, shop, checkout, session)
+    checkout.summary = _session_summary(shop, session)
     conversation.checkouts[checkout.checkout_ref] = checkout
     view = _checkout_view(checkout, offer)
     emit(cid, "stage", stage="awaiting_approval",
@@ -748,6 +844,79 @@ async def cancel_checkout(checkout_ref: str, req: CheckoutActionRequest) -> dict
     emit(cid, "stage", stage="checkout_declined", label="Shopper declined: checkout cancelled, no order placed",
          label_th="ผู้ซื้อปฏิเสธ: ยกเลิกการชำระเงิน ไม่มีคำสั่งซื้อ", checkout=view)
     return {"checkout": view}
+
+
+@app.get("/coupons")
+async def saved_coupons() -> dict[str, Any]:
+    """The demo shopper's saved coupons (codes and card text; shops decide validity)."""
+
+    return {
+        "coupons": [
+            {
+                "code": str(c["code"]).upper(),
+                "shop_id": c.get("shop_id"),
+                "shop_name": SHOPS_BY_ID[c["shop_id"]].name if c.get("shop_id") in SHOPS_BY_ID else None,
+                "label": c.get("label"),
+                "label_th": c.get("label_th"),
+            }
+            for c in SAVED_COUPONS
+        ]
+    }
+
+
+class CouponRequest(CheckoutActionRequest):
+    code: str = Field(min_length=1, max_length=40)
+
+
+@app.post("/checkouts/{checkout_ref}/coupon")
+async def apply_coupon(checkout_ref: str, req: CouponRequest) -> dict[str, Any]:
+    """Apply one coupon code to an open cart; the shop accepts or rejects it.
+
+    A cart holds one coupon: an accepted code replaces the current one, a
+    rejected code leaves the cart as it was. Any change to the cart's total
+    restarts the approval: checkout can then only run in a later turn, after
+    the shopper has seen the new total.
+    """
+
+    cid = req.conversation_id
+    conversation = CONVERSATIONS[cid]
+    checkout = _find_checkout(conversation, checkout_ref)
+    if checkout.status != "open" or checkout.approval != "pending":
+        raise HTTPException(409, detail={"code": "CHECKOUT_NOT_OPEN", "message": f"Coupons can only be applied to an open cart; this one is {checkout.status}."})
+    shop = SHOPS_BY_ID[checkout.shop_id]
+    code = req.code.strip().upper()
+    previous = (checkout.summary.get("coupon") or {}).get("code")
+    if previous == code:
+        answer = {"code": code, "applied": True, "amount": checkout.summary["coupon"]["amount"],
+                  "amount_minor": checkout.summary["coupon"]["amount_minor"], "already_applied": True}
+        return {"checkout": _checkout_view(checkout, conversation.offers.get(checkout.offer_ref)), "result": answer}
+
+    updated = await _submit_codes(cid, shop, checkout.session_id, [code], f"ACP apply coupon {code}")
+    if updated is None:
+        raise HTTPException(502, detail={"code": "SHOP_REJECTED_UPDATE", "message": "The shop did not accept the cart update."})
+    answer = _coupon_answer(updated, code)
+    answer["source"] = "saved" if _saved_coupon(code) else "typed"
+    checkout.coupon_attempts.append(answer)
+    if answer["applied"]:
+        checkout.summary = _session_summary(shop, updated)
+        checkout.prepared_in_request = req.request_id
+    else:
+        restored = await _submit_codes(
+            cid, shop, checkout.session_id, [previous] if previous else [],
+            f"ACP keep coupon {previous}" if previous else "ACP remove rejected coupon",
+        )
+        if restored is not None:
+            checkout.summary = _session_summary(shop, restored)
+    view = _checkout_view(checkout, conversation.offers.get(checkout.offer_ref))
+    if answer["applied"]:
+        emit(cid, "stage", stage="awaiting_approval",
+             label=f"Coupon {code} applied at {shop.name}: −{answer['amount']}. Waiting for the shopper to approve the new total",
+             label_th=f"ใช้คูปอง {code} ที่ {shop.name}: ลด {answer['amount']} รอผู้ซื้อยืนยันยอดใหม่", checkout=view)
+    else:
+        emit(cid, "stage", stage="awaiting_approval",
+             label=f"{shop.name} rejected coupon {code}: {answer.get('message')}",
+             label_th=f"{shop.name} ไม่รับคูปอง {code}: {answer['reason_th']}", checkout=view)
+    return {"checkout": view, "result": answer}
 
 
 @app.get("/events")
